@@ -1,0 +1,26 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento =
+[
+    [ "ArchivioDipartimento", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#aaadcc1f2a307792fd99f8e96d0b9c4c1", null ],
+    [ "aggiungiAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a7b2acfcff69262382643d375a08c24ec", null ],
+    [ "aggiungiDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a8e3fb866aa3e781a076897f21aba1430", null ],
+    [ "aggiungiPrenotazioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a9b1b838b78561f79e5923801ac132b09", null ],
+    [ "creaCopiaDiSicurezza", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ac44616c29b846fcf8943b0628abd6ac9", null ],
+    [ "esisteAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a024d471e017c62d7e6d38182acee4c5c", null ],
+    [ "esisteDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a8db19e0f3c55262bdede24170d3de08f", null ],
+    [ "getAuleMap", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a400c6ac4147188e5b6b416cbf80a9b72", null ],
+    [ "getDocentiMap", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#af87c4aafdf64ce7787a002e4d806bccf", null ],
+    [ "getTutteLeAule", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ab58a07c36db97dea67d2c7e35556236e", null ],
+    [ "getTutteLePrenotazioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a07695ed51080ce543b50c6b49195d54c", null ],
+    [ "getTuttiIDocenti", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ab03d5f27a67bacea49aa34579f72e5ca", null ],
+    [ "haPrenotazioniPerAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#afd13c1673a19df7654af661ca2ea9fff", null ],
+    [ "haPrenotazioniPerDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a85b50be5c9b4d06c75f1f0b76fef4a41", null ],
+    [ "isSolaLettura", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ac5bf476b2ddc5c25150f7c0a20f479eb", null ],
+    [ "modificaAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ac009460afb890c73b3ebb4ea65e296e9", null ],
+    [ "modificaDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#ac0b416633fe536584c2883acd122e74f", null ],
+    [ "rimuoviAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a2150e4acba1d1f654922aa0cda494c73", null ],
+    [ "rimuoviDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a614c9412b2f5656a456bd7fb19232e23", null ],
+    [ "rimuoviPrenotazioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a6fe6e40b09d08cd431a7713810c48f1a", null ],
+    [ "ripristinaDa", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a3fb70c5fdb7d5424715a2cec59b92eb6", null ],
+    [ "trovaAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#aa99be6ac0289b0caa37dc8228d6e2ea7", null ],
+    [ "trovaDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html#a2b12caf0c9775982d1e76aa2d10a6024", null ]
+];
