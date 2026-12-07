@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_richiesta_pre
 </div><!--header-->
 <div class="contents">
 
-<p>: DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione.  
+<p>DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>import it.unisa.diem.softeng.gestionale.model.TipoAttivita;</code><br />
 <code>import java.time.LocalDate;</code><br />
@@ -123,17 +123,17 @@ Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2ERichiestaPrenotazione" id="r_it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2ERichiestaPrenotazione"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_richiesta_prenotazione.html">it.unisa.diem.softeng.gestionale.service.RichiestaPrenotazione</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>: DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione. </p>
+<div class="textblock"><p>DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione. </p>
 <p>Trasporta verso il layer di servizio le informazioni relative a prenotazioni singole o ricorrenti settimanali: aula, docente, tipologia attività, denominazione, intervallo temporale iniziale, flag di ricorrenza settimanale e data termine ricorrenza.</p>
-<dl class="section author"><dt>Author</dt><dd>: Raffaele Pacia </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>: 2026-12-07 </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Raffaele Pacia </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-07 </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.0</dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd>Tutti i campi sono final; se <code class="JavaDocCode">ricorrenteSettimanale</code> è false, <code class="JavaDocCode">dataTermineRicorrenza</code> è null. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>ValidazioneService#validaRichiesta(RichiestaPrenotazione) </dd>
+<dl class="section invariant"><dt>Invariant</dt><dd>Tutti i campi sono final; se ricorrenteSettimanale è false, dataTermineRicorrenza è null. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>ValidazioneService::validaRichiesta(RichiestaPrenotazione) </dd>
 <dd>
-PianificatoreSerieEConflitti#generaOccorrenzeSettimanali(RichiestaPrenotazione, model.Aula, model.Docente) </dd>
+PianificatoreSerieEConflitti::generaOccorrenzeSettimanali(RichiestaPrenotazione, Aula, Docente) </dd>
 <dd>
-PrenotazioniService#inserisciPrenotazione(RichiestaPrenotazione) </dd></dl>
+PrenotazioniService::inserisciPrenotazione(RichiestaPrenotazione) </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

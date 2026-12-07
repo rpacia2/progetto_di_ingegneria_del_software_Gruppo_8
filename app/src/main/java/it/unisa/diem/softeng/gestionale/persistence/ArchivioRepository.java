@@ -3,7 +3,7 @@
  * @brief Definisce l'interfaccia del repository per la persistenza dell'archivio.
  *
  * Astrae le operazioni di caricamento e salvataggio dello stato dell'intero
- * {@link model.ArchivioDipartimento}, disaccoppiando la logica applicativa
+ * model.ArchivioDipartimento, disaccoppiando la logica applicativa
  * dai dettagli fisici di serializzazione su stream (FI21–FI21.4).
  *
  * @author Christian Raimo
@@ -19,7 +19,7 @@ package it.unisa.diem.softeng.gestionale.persistence;
  *
  * Espone le sole operazioni di caricamento e salvataggio atomico dello stato
  * dell'archivio, preservando l'aciclicità del grafo delle dipendenze
- * ({@code persistence -> model}).
+ * (persistence -> model).
  *
  * @invariant Nessun invariante di stato a livello di interfaccia; le implementazioni
  *            devono garantire integrità dei dati e assenza di corruzioni parziali.
@@ -38,7 +38,7 @@ public interface ArchivioRepository {
      * archivio persistito (né file principale né backup), restituisce un
      * archivio vuoto e operativo (FI21.1).
      *
-     * @return Un'istanza consistente e operativa di {@link ArchivioDipartimento}.
+     * @return Un'istanza consistente e operativa di ArchivioDipartimento.
      *
      * @throws ArchivioException Se il supporto non è valido, è corrotto, viola vincoli
      *                           di integrità o il recupero da backup fallisce (FI21.3).
@@ -47,7 +47,7 @@ public interface ArchivioRepository {
      * @post \result != null
      * @post Tutti i record caricati rispettano gli invarianti del model e l'integrità referenziale.
      *
-     * @see #salva(ArchivioDipartimento)
+     * @see salva(ArchivioDipartimento)
      * @see ArchivioException
      */
     ArchivioDipartimento carica() throws ArchivioException;
@@ -58,16 +58,16 @@ public interface ArchivioRepository {
      * Scrive lo stato completo dell'archivio sul supporto persistente garantendo
      * che eventuali errori non corrompano lo stato precedentemente salvato (FI21.4).
      *
-     * @param[in] archivio Istanza di {@link ArchivioDipartimento} da salvare.
+     * @param[in] archivio Istanza di ArchivioDipartimento da salvare.
      *
-     * @throws ArchivioException Se il repository è in sola lettura, se {@code archivio}
+     * @throws ArchivioException Se il repository è in sola lettura, se archivio
      *                           non è valido o se scrittura, verifica o pubblicazione falliscono (FI21.4).
      *
      * @pre archivio != null
-     * @post In caso di successo, il supporto persistente riflette fedelmente {@code archivio}.
+     * @post In caso di successo, il supporto persistente riflette fedelmente archivio.
      * @post In caso di fallimento, il file persistito precedente (o il backup valido) resta integro.
      *
-     * @see #carica()
+     * @see carica()
      * @see ArchivioException
      */
     void salva(ArchivioDipartimento archivio) throws ArchivioException;

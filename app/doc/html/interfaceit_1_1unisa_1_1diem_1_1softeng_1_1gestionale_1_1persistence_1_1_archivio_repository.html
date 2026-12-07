@@ -124,7 +124,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Contratto per la persistenza dell'archivio del dipartimento. </p>
-<p>Espone le sole operazioni di caricamento e salvataggio atomico dello stato dell'archivio, preservando l'aciclicità del grafo delle dipendenze (<code class="JavaDocCode">persistence -&gt; model</code>).</p>
+<p>Espone le sole operazioni di caricamento e salvataggio atomico dello stato dell'archivio, preservando l'aciclicità del grafo delle dipendenze (persistence -&gt; model).</p>
 <dl class="section invariant"><dt>Invariant</dt><dd>Nessun invariante di stato a livello di interfaccia; le implementazioni devono garantire integrità dei dati e assenza di corruzioni parziali.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1persistence_1_1_stream_archivio_repository.html" title="Repository su file testuale UTF-8 basato esclusivamente su java.io.">StreamArchivioRepository</a> </dd>
 <dd>
@@ -149,7 +149,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Carica e valida l'archivio dal supporto persistente. </p>
 <p>Ricostruisce in memoria lo stato dell'archivio verificando sintassi, invarianti di dominio e vincoli trasversali. Se non esiste ancora alcun archivio persistito (né file principale né backup), restituisce un archivio vuoto e operativo (FI21.1).</p>
-<dl class="section return"><dt>Returns</dt><dd>Un'istanza consistente e operativa di <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html">ArchivioDipartimento</a></code>.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Un'istanza consistente e operativa di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html" title="Aggregato radice che custodisce e protegge le collezioni di aule, docenti e prenotazioni.">ArchivioDipartimento</a>.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1persistence_1_1_archivio_exception.html" title="Eccezione controllata sollevata in caso di errori di persistenza dell&#39;archivio.">ArchivioException</a></td><td>Se il supporto non è valido, è corrotto, viola vincoli di integrità o il recupero da backup fallisce (FI21.3).</td></tr>
@@ -187,18 +187,18 @@ Public Member Functions</h2></td></tr>
 <p>Scrive lo stato completo dell'archivio sul supporto persistente garantendo che eventuali errori non corrompano lo stato precedentemente salvato (FI21.4).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Istanza di <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html">ArchivioDipartimento</a></code> da salvare.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html" title="Aggregato radice che custodisce e protegge le collezioni di aule, docenti e prenotazioni.">ArchivioDipartimento</a> da salvare.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1persistence_1_1_archivio_exception.html" title="Eccezione controllata sollevata in caso di errori di persistenza dell&#39;archivio.">ArchivioException</a></td><td>Se il repository è in sola lettura, se <code class="JavaDocCode">archivio</code> non è valido o se scrittura, verifica o pubblicazione falliscono (FI21.4).</td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1persistence_1_1_archivio_exception.html" title="Eccezione controllata sollevata in caso di errori di persistenza dell&#39;archivio.">ArchivioException</a></td><td>Se il repository è in sola lettura, se archivio non è valido o se scrittura, verifica o pubblicazione falliscono (FI21.4).</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, il supporto persistente riflette fedelmente <code class="JavaDocCode">archivio</code>. </dd>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, il supporto persistente riflette fedelmente archivio. </dd>
 <dd>
 In caso di fallimento, il file persistito precedente (o il backup valido) resta integro.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a22c941ecd4257531d8bb4a54f6549de4" title="Carica e valida l&#39;archivio dal supporto persistente.">carica()</a> </dd>

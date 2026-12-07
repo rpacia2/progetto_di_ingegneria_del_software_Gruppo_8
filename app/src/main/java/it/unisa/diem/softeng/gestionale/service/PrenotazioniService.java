@@ -14,16 +14,16 @@ import it.unisa.diem.softeng.gestionale.model.Prenotazione;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
 /**
- * @file: PrenotazioniService.java
+ * @file PrenotazioniService.java
  *
- * @brief: Servizio applicativo per disponibilità aule, prenotazioni singole/ricorrenti e cancellazioni.
+ * @brief Servizio applicativo per disponibilità aule, prenotazioni singole/ricorrenti e cancellazioni.
  *
  * Coordina ricerca disponibilità (UC-07), inserimento atomico di serie o singole occorrenze
  * (UC-08), consultazione ordinata con filtro singolo (FI13/FI13.1) e cancellazione di singola
  * occorrenza o di serie da istante/data (FI14, FI14.1, FI14.2, UC-10 4a).
  *
- * @author: Raffaele Pacia
- * @date: 2026-12-07
+ * @author Raffaele Pacia
+ * @date 2026-12-07
  * @version 1.0
  *
  * @invariant Le operazioni di scrittura sono atomiche sull'intera serie o cancellazione,
@@ -34,15 +34,15 @@ import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
  * @see DominioException
  * @see SalvataggioException
  */
-public class PrenotazioneService {
+public class PrenotazioniService {
 
     private final ArchivioDipartimento archivio;
-    private final RepositoryArchivio repository;
+    private final ArchivioRepository repository;
     private final ValidazioneService validatore;
     private final PianificatoreSerieEConflitti pianificatore;
 
     /**
-     * @brief: Costruisce il servizio per la gestione delle prenotazioni.
+     * @brief Costruisce il servizio per la gestione delle prenotazioni.
      *
      * @param[in] archivio Stato in memoria dell'archivio dipartimentale.
      * @param[inout] repository Componente di persistenza dell'archivio.
@@ -52,7 +52,7 @@ public class PrenotazioneService {
      * @pre archivio, repository, validatore e pianificatore non devono essere null.
      * @post Il servizio è inizializzato e pronto all'uso.
      */
-    public PrenotazioneService(
+    public PrenotazioniService(
             ArchivioDipartimento archivio,
             ArchivioRepository repository,
             ValidazioneService validatore,
@@ -61,22 +61,22 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief: Cerca le aule disponibili per una data e fascia oraria (UC-07).
+     * @brief Cerca le aule disponibili per una data e fascia oraria (UC-07).
      *
      * Valida la fascia oraria, considera prenotazioni multi-giorno o a cavallo della mezzanotte
-     * tramite {@link Prenotazione#siSovrapponeA} e restituisce le aule libere ordinate
+     * tramite Prenotazione::siSovrapponeA e restituisce le aule libere ordinate
      * lessicograficamente in senso crescente per codice.
      *
      * @param[in] data Data di ricerca.
      * @param[in] oraInizio Ora di inizio della fascia oraria.
      * @param[in] oraFine Ora di fine della fascia oraria.
-     * @return Lista delle {@link Aula} disponibili ordinata per codice crescente.
-     * @throws ValidazioneException Se la fascia oraria non è valida.
+     * @return Lista delle istanze di Aula disponibili ordinata per codice crescente.
+     * @throws ValidazioneException Se data, oraInizio o oraFine sono null oppure se oraFine non è successiva a oraInizio.
      *
      * @pre oraFine.isAfter(oraInizio).
      * @post Le aule restituite non hanno alcuna sovrapposizione nella fascia richiesta.
-     * @see ValidazioneService#validaFasciaOraria(LocalDate, LocalTime, LocalTime)
-     * @see PianificatoreSerieEConflitti#esisteSovrapposizione(Prenotazione, LocalDateTime, LocalDateTime)
+     * @see ValidazioneService::validaFasciaOraria(LocalDate, LocalTime, LocalTime)
+     * @see PianificatoreSerieEConflitti::esisteSovrapposizione(Prenotazione, LocalDateTime, LocalDateTime)
      */
     public List<Aula> cercaAuleDisponibili(
             LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
@@ -84,7 +84,7 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief: Inserisce una prenotazione singola o un'intera serie settimanale in modo atomico (UC-08).
+     * @brief Inserisce una prenotazione singola o un'intera serie settimanale in modo atomico (UC-08).
      *
      * Valida la richiesta, verifica l'esistenza di aula e docente, genera le occorrenze,
      * controlla conflitti interni e con l'archivio, aggiorna l'archivio e salva su repository.
@@ -96,10 +96,10 @@ public class PrenotazioneService {
      *
      * @pre !archivio.isSolaLettura() e richiesta valida.
      * @post Tutte le occorrenze della serie sono inserite e persistite insieme, oppure nessuna.
-     * @see ValidazioneService#validaRichiesta(RichiestaPrenotazione)
-     * @see PianificatoreSerieEConflitti#generaOccorrenzeSettimanali(RichiestaPrenotazione, Aula, model.Docente)
-     * @see PianificatoreSerieEConflitti#verificaConflittiInterni(List)
-     * @see PianificatoreSerieEConflitti#verificaConflittiConArchivio(List, List)
+     * @see ValidazioneService::validaRichiesta(RichiestaPrenotazione)
+     * @see PianificatoreSerieEConflitti::generaOccorrenzeSettimanali(RichiestaPrenotazione, Aula, model.Docente)
+     * @see PianificatoreSerieEConflitti::verificaConflittiInterni(List)
+     * @see PianificatoreSerieEConflitti::verificaConflittiConArchivio(List, List)
      */
     public void inserisciPrenotazione(RichiestaPrenotazione richiesta)
             throws ValidazioneException, DominioException, SalvataggioException {
@@ -107,16 +107,16 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief: Restituisce le prenotazioni ordinate cronologicamente con filtro singolo opzionale (FI13/FI13.1).
+     * @brief Restituisce le prenotazioni ordinate cronologicamente con filtro singolo opzionale (FI13/FI13.1).
      *
      * Ordina per inizio crescente, poi fine, codiceAula e idOccorrenza. Stringhe null, vuote o di
      * soli spazi equivalgono a filtro assente. Ammette al più un filtro attivo alla volta; se
-     * entrambi sono valorizzati solleva {@link ValidazioneException}; se filtro assente in archivio
+     * entrambi sono valorizzati solleva ValidazioneException; se filtro assente in archivio
      * restituisce lista vuota.
      *
      * @param[in] codiceAulaFiltro Codice aula opzionale per il filtro.
      * @param[in] emailDocenteFiltro E-mail docente opzionale per il filtro.
-     * @return Lista ordinata delle {@link Prenotazione} corrispondenti.
+     * @return Lista ordinata delle Prenotazione corrispondenti.
      * @throws ValidazioneException Se sia codiceAulaFiltro sia emailDocenteFiltro sono valorizzati.
      *
      * @pre Al massimo uno tra codiceAulaFiltro e emailDocenteFiltro contiene testo non bianco.
@@ -127,7 +127,7 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief: Cancella una singola occorrenza di prenotazione dato il suo idOccorrenza (FI14).
+     * @brief Cancella una singola occorrenza di prenotazione dato il suo idOccorrenza (FI14).
      *
      * @param[in] idOccorrenza Identificativo dell'occorrenza da rimuovere.
      * @throws ValidazioneException Se idOccorrenza è null o vuoto.
@@ -143,7 +143,7 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief: Cancella le occorrenze di una serie a partire da un istante inclusivo (FI14.1, UC-10 4a).
+     * @brief Cancella le occorrenze di una serie a partire da un istante inclusivo (FI14.1, UC-10 4a).
      *
      * Se la serie esiste ma nessuna occorrenza soddisfa il filtro rispetto a istanteConferma,
      * restituisce 0 senza modificare l'archivio né invocare il salvataggio.
@@ -157,14 +157,14 @@ public class PrenotazioneService {
      *
      * @pre idSerie non nullo/vuoto e istanteConferma non nullo.
      * @post Se count > 0, le occorrenze filtrate sono rimosse e salvate; se count == 0, archivio intatto.
-     * @see PianificatoreSerieEConflitti#filtraDaIstanteInclusivo(List, LocalDateTime)
+     * @see PianificatoreSerieEConflitti::filtraDaIstanteInclusivo(List, LocalDateTime)
      */
     public int cancellaSerieDaIstanteConferma(String idSerie, LocalDateTime istanteConferma)
             throws ValidazioneException, DominioException, SalvataggioException {
     }
 
     /**
-     * @brief: Cancella le occorrenze di una serie a partire da una data inclusiva (FI14.2, UC-10 4a).
+     * @brief Cancella le occorrenze di una serie a partire da una data inclusiva (FI14.2, UC-10 4a).
      *
      * Se la serie esiste ma nessuna occorrenza ricade a partire da dataDa, restituisce 0 senza
      * modificare l'archivio né salvare.
@@ -178,7 +178,7 @@ public class PrenotazioneService {
      *
      * @pre idSerie non nullo/vuoto e dataDa non nulla.
      * @post Se count > 0, le occorrenze a partire da dataDa sono rimosse e salvate; se count == 0, archivio intatto.
-     * @see PianificatoreSerieEConflitti#filtraDaDataInclusiva(List, LocalDate)
+     * @see PianificatoreSerieEConflitti::filtraDaDataInclusiva(List, LocalDate)
      */
     public int cancellaSerieDaData(String idSerie, LocalDate dataDa)
             throws ValidazioneException, DominioException, SalvataggioException {

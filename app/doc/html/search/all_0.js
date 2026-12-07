@@ -16,5 +16,6 @@ var searchData=
   ['aula_2ejava_13',['Aula.java',['../_aula_8java.html',1,'']]],
   ['aulecontroller_14',['AuleController',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1controller_1_1_aule_controller.html',1,'it.unisa.diem.softeng.gestionale.controller.AuleController'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1controller_1_1_aule_controller.html#aeb76b055b5b46af7b7fd34fa8379d943',1,'it.unisa.diem.softeng.gestionale.controller.AuleController.AuleController()']]],
   ['aulecontroller_2ejava_15',['AuleController.java',['../_aule_controller_8java.html',1,'']]],
-  ['auleservice_16',['AuleService',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_aule_service.html',1,'it.unisa.diem.softeng.gestionale.service.AuleService'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_aule_service.html#ab7b0d52fb8c0ed98f794b841bbca39ca',1,'it.unisa.diem.softeng.gestionale.service.AuleService.AuleService()']]]
+  ['auleservice_16',['AuleService',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_aule_service.html',1,'it.unisa.diem.softeng.gestionale.service.AuleService'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_aule_service.html#ab7b0d52fb8c0ed98f794b841bbca39ca',1,'it.unisa.diem.softeng.gestionale.service.AuleService.AuleService()']]],
+  ['auleservice_2ejava_17',['AuleService.java',['../_aule_service_8java.html',1,'']]]
 ];

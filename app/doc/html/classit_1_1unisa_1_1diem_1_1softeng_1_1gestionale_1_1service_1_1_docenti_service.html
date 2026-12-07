@@ -115,17 +115,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4807a13c22257d7bceea36c299d9c9b7" id="r_a4807a13c22257d7bceea36c299d9c9b7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4807a13c22257d7bceea36c299d9c9b7">DocentiService</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_archivio_dipartimento.html">ArchivioDipartimento</a> archivio, <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1persistence_1_1_archivio_repository.html">ArchivioRepository</a> repository, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_service.html">ValidazioneService</a> validatore)</td></tr>
-<tr class="memdesc:a4807a13c22257d7bceea36c299d9c9b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Costruisce il servizio per la gestione dei docenti.  <br /></td></tr>
+<tr class="memdesc:a4807a13c22257d7bceea36c299d9c9b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il servizio per la gestione dei docenti.  <br /></td></tr>
 <tr class="memitem:a933038092a2768f3d1b8c9323b576c57" id="r_a933038092a2768f3d1b8c9323b576c57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a933038092a2768f3d1b8c9323b576c57">inserisciDocente</a> (String email, String nome, String cognome)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_dominio_exception.html">DominioException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_salvataggio_exception.html">SalvataggioException</a> </td></tr>
-<tr class="memdesc:a933038092a2768f3d1b8c9323b576c57"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Inserisce un nuovo docente nell'archivio e persiste la modifica.  <br /></td></tr>
+<tr class="memdesc:a933038092a2768f3d1b8c9323b576c57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un nuovo docente nell'archivio e persiste la modifica.  <br /></td></tr>
 <tr class="memitem:a19c735dfb1e5d43ca4aad98602ffa6a7" id="r_a19c735dfb1e5d43ca4aad98602ffa6a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a19c735dfb1e5d43ca4aad98602ffa6a7">modificaDocente</a> (String emailEsistente, String nuovoNome, String nuovoCognome)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_dominio_exception.html">DominioException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_salvataggio_exception.html">SalvataggioException</a> </td></tr>
-<tr class="memdesc:a19c735dfb1e5d43ca4aad98602ffa6a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Modifica nome e cognome di un docente esistente e persiste l'aggiornamento.  <br /></td></tr>
+<tr class="memdesc:a19c735dfb1e5d43ca4aad98602ffa6a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica nome e cognome di un docente esistente e persiste l'aggiornamento.  <br /></td></tr>
 <tr class="memitem:a1c5ec3d2c4bb9c0819b511d1697e75b9" id="r_a1c5ec3d2c4bb9c0819b511d1697e75b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1c5ec3d2c4bb9c0819b511d1697e75b9">eliminaDocente</a> (String email)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_dominio_exception.html">DominioException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_salvataggio_exception.html">SalvataggioException</a> </td></tr>
-<tr class="memdesc:a1c5ec3d2c4bb9c0819b511d1697e75b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2).  <br /></td></tr>
+<tr class="memdesc:a1c5ec3d2c4bb9c0819b511d1697e75b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2).  <br /></td></tr>
 <tr class="memitem:a70dcb2cae3515d4ea884e96b5171be51" id="r_a70dcb2cae3515d4ea884e96b5171be51"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a70dcb2cae3515d4ea884e96b5171be51">getDocentiOrdinati</a> ()</td></tr>
-<tr class="memdesc:a70dcb2cae3515d4ea884e96b5171be51"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).  <br /></td></tr>
+<tr class="memdesc:a70dcb2cae3515d4ea884e96b5171be51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).  <br /></td></tr>
 <tr class="memitem:a916fe87c8a84499f602be1319dd4bd68" id="r_a916fe87c8a84499f602be1319dd4bd68"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a916fe87c8a84499f602be1319dd4bd68">cercaDocenti</a> (<a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_criterio_docente.html">CriterioDocente</a> criterio, String testo, boolean sottostringaCognome)</td></tr>
-<tr class="memdesc:a916fe87c8a84499f602be1319dd4bd68"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9.  <br /></td></tr>
+<tr class="memdesc:a916fe87c8a84499f602be1319dd4bd68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4807a13c22257d7bceea36c299d9c9b7" name="a4807a13c22257d7bceea36c299d9c9b7"></a>
@@ -152,11 +152,11 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Costruisce il servizio per la gestione dei docenti. </p>
+<p>Costruisce il servizio per la gestione dei docenti. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Stato in memoria dell'archivio dipartimentale. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">repository</td><td>Componente di persistenza dell'archivio. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">repository</td><td>Componente di persistenza dell'archivio. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">validatore</td><td>Servizio di validazione e normalizzazione.</td></tr>
   </table>
   </dd>
@@ -191,22 +191,22 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9. </p>
-<p>Se testo è vuoto o nullo ripristina l'elenco completo; il confronto è case-insensitive e la ricerca per sottostringa è abilitata solo per <code><a class="el" href="">CriterioDocente#COGNOME</a></code> (FI10.1).</p>
+<p>Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9. </p>
+<p>Se testo è vuoto o nullo ripristina l'elenco completo; il confronto è case-insensitive e la ricerca per sottostringa è abilitata solo per CriterioDocente::COGNOME (FI10.1).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">criterio</td><td>Criterio di ricerca (<code><a class="el" href="">CriterioDocente#COGNOME</a></code> o <code><a class="el" href="">CriterioDocente#EMAIL</a></code>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">criterio</td><td>Criterio di ricerca (CriterioDocente::COGNOME} o CriterioDocente::EMAIL}). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">testo</td><td>Testo di ricerca. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">sottostringaCognome</td><td>True per cercare come sottostringa quando il criterio è COGNOME. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Lista filtrata dei <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html">Docente</a></code> nell'ordine FI9.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Lista filtrata dei <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html" title="Entita&#39; di dominio che rappresenta un docente del dipartimento (ED1.2).">Docente</a> nell'ordine FI9.</dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>criterio non nullo quando si applica un filtro non vuoto. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>I docenti restituiti rispettano criterio e filtro e mantengono l'ordinamento FI9. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_criterio_docente.html">CriterioDocente</a> </dd>
 <dd>
-<a class="el" href="#a70dcb2cae3515d4ea884e96b5171be51" title=": Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).">getDocentiOrdinati()</a> </dd></dl>
+<a class="el" href="#a70dcb2cae3515d4ea884e96b5171be51" title="Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).">getDocentiOrdinati()</a> </dd></dl>
 
 </div>
 </div>
@@ -225,7 +225,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2). </p>
+<p>Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail del docente da eliminare. </td></tr>
@@ -260,12 +260,12 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01). </p>
+<p>Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01). </p>
 <p>In caso di parità usa spareggio lessicografico deterministico.</p>
-<dl class="section return"><dt>Returns</dt><dd>Lista ordinata dei <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html">Docente</a></code>.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Lista ordinata dei <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html" title="Entita&#39; di dominio che rappresenta un docente del dipartimento (ED1.2).">Docente</a>.</dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>archivio inizializzato. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>La lista è ordinata secondo le regole FI9/PR-01. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a916fe87c8a84499f602be1319dd4bd68" title=": Cerca docenti in base al criterio selezionato preservando l&#39;ordinamento FI9.">cercaDocenti(CriterioDocente, String, boolean)</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a916fe87c8a84499f602be1319dd4bd68" title="Cerca docenti in base al criterio selezionato preservando l&#39;ordinamento FI9.">cercaDocenti(CriterioDocente, String, boolean)</a> </dd></dl>
 
 </div>
 </div>
@@ -293,7 +293,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Inserisce un nuovo docente nell'archivio e persiste la modifica. </p>
+<p>Inserisce un nuovo docente nell'archivio e persiste la modifica. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail del docente. </td></tr>
@@ -312,7 +312,7 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>!archivio.isSolaLettura() e docente non già presente. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>Il docente è inserito nell'archivio e salvato sul repository. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>ValidazioneService#validaDatiDocente(String, String, String) </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_service.html#af0f5c51ef7538d4ccc2d6eb4c8e168dd" title="Valida i dati completi di un docente (ED1.2).">ValidazioneService.validaDatiDocente(String, String, String)</a> </dd></dl>
 
 </div>
 </div>
@@ -340,7 +340,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>: Modifica nome e cognome di un docente esistente e persiste l'aggiornamento. </p>
+<p>Modifica nome e cognome di un docente esistente e persiste l'aggiornamento. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">emailEsistente</td><td>Indirizzo e-mail del docente da modificare. </td></tr>

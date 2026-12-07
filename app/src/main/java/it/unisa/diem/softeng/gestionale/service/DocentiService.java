@@ -9,16 +9,16 @@ import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
 /**
- * @file: DocentiService.java
+ * @file DocentiService.java
  *
- * @brief: Servizio applicativo per la gestione, ricerca e ordinamento dei docenti.
+ * @brief Servizio applicativo per la gestione, ricerca e ordinamento dei docenti.
  *
  * Gestisce inserimento, modifica, eliminazione con controllo delle prenotazioni associate
  * (FI8/Q2), ordinamento case-insensitive con spareggio lessicografico (FI9/PR-01) e
  * ricerca filtrata per cognome o e-mail (FI10/FI10.1).
  *
- * @author: Raffaele Pacia
- * @date: 2026-12-07
+ * @author Raffaele Pacia
+ * @date 2026-12-07
  * @version 1.0
  *
  * @invariant Le scritture verificano !archivio.isSolaLettura(), eseguono un singolo salvataggio
@@ -36,10 +36,10 @@ public class DocentiService {
     private final ValidazioneService validatore;
 
     /**
-     * @brief: Costruisce il servizio per la gestione dei docenti.
+     * @brief Costruisce il servizio per la gestione dei docenti.
      *
      * @param[in] archivio Stato in memoria dell'archivio dipartimentale.
-     * @param[inout] repository Componente di persistenza dell'archivio.
+     * @param[in] repository Componente di persistenza dell'archivio.
      * @param[in] validatore Servizio di validazione e normalizzazione.
      *
      * @pre archivio, repository e validatore non devono essere null.
@@ -52,7 +52,7 @@ public class DocentiService {
     }
 
     /**
-     * @brief: Inserisce un nuovo docente nell'archivio e persiste la modifica.
+     * @brief Inserisce un nuovo docente nell'archivio e persiste la modifica.
      *
      * @param[in] email Indirizzo e-mail del docente.
      * @param[in] nome Nome del docente.
@@ -63,14 +63,14 @@ public class DocentiService {
      *
      * @pre !archivio.isSolaLettura() e docente non già presente.
      * @post Il docente è inserito nell'archivio e salvato sul repository.
-     * @see ValidazioneService#validaDatiDocente(String, String, String)
+     * @see ValidazioneService::validaDatiDocente(String, String, String)
      */
     public void inserisciDocente(String email, String nome, String cognome)
             throws ValidazioneException, DominioException, SalvataggioException {
     }
 
     /**
-     * @brief: Modifica nome e cognome di un docente esistente e persiste l'aggiornamento.
+     * @brief Modifica nome e cognome di un docente esistente e persiste l'aggiornamento.
      *
      * @param[in] emailEsistente Indirizzo e-mail del docente da modificare.
      * @param[in] nuovoNome Nuovo nome del docente.
@@ -87,7 +87,7 @@ public class DocentiService {
     }
 
     /**
-     * @brief: Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2).
+     * @brief Elimina un docente se non ha prenotazioni associate, incluse quelle passate (FI8/Q2).
      *
      * @param[in] email Indirizzo e-mail del docente da eliminare.
      * @throws ValidazioneException Se l'e-mail non è valida.
@@ -102,35 +102,35 @@ public class DocentiService {
     }
 
     /**
-     * @brief: Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).
+     * @brief Restituisce i docenti ordinati case-insensitive per cognome, nome ed e-mail (FI9/PR-01).
      *
      * In caso di parità usa spareggio lessicografico deterministico.
      *
-     * @return Lista ordinata dei {@link Docente}.
+     * @return Lista ordinata dei  Docente.
      *
      * @pre archivio inizializzato.
      * @post La lista è ordinata secondo le regole FI9/PR-01.
-     * @see #cercaDocenti(CriterioDocente, String, boolean)
+     * @see cercaDocenti(CriterioDocente, String, boolean)
      */
     public List<Docente> getDocentiOrdinati() {
 
     }
 
     /**
-     * @brief: Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9.
+     * @brief Cerca docenti in base al criterio selezionato preservando l'ordinamento FI9.
      *
      * Se testo è vuoto o nullo ripristina l'elenco completo; il confronto è case-insensitive
-     * e la ricerca per sottostringa è abilitata solo per {@link CriterioDocente#COGNOME} (FI10.1).
+     * e la ricerca per sottostringa è abilitata solo per CriterioDocente::COGNOME (FI10.1).
      *
-     * @param[in] criterio Criterio di ricerca ({@link CriterioDocente#COGNOME} o {@link CriterioDocente#EMAIL}).
+     * @param[in] criterio Criterio di ricerca (CriterioDocente::COGNOME} o CriterioDocente::EMAIL}).
      * @param[in] testo Testo di ricerca.
      * @param[in] sottostringaCognome True per cercare come sottostringa quando il criterio è COGNOME.
-     * @return Lista filtrata dei {@link Docente} nell'ordine FI9.
+     * @return Lista filtrata dei Docente nell'ordine FI9.
      *
      * @pre criterio non nullo quando si applica un filtro non vuoto.
      * @post I docenti restituiti rispettano criterio e filtro e mantengono l'ordinamento FI9.
      * @see CriterioDocente
-     * @see #getDocentiOrdinati()
+     * @see getDocentiOrdinati()
      */
     public List<Docente> cercaDocenti(
             CriterioDocente criterio, String testo, boolean sottostringaCognome) {

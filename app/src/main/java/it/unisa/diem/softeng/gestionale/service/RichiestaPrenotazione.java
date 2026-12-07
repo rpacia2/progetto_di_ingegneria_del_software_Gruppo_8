@@ -10,23 +10,23 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * @file: RichiestaPrenotazione.java
+ * @file RichiestaPrenotazione.java
  *
- * @brief: DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione.
+ * @brief DTO (Data Transfer Object) immutabile che incapsula i dati di una richiesta di prenotazione.
  *
  * Trasporta verso il layer di servizio le informazioni relative a prenotazioni singole
  * o ricorrenti settimanali: aula, docente, tipologia attività, denominazione, intervallo
  * temporale iniziale, flag di ricorrenza settimanale e data termine ricorrenza.
  *
- * @author: Raffaele Pacia
- * @date: 2026-12-07
+ * @author Raffaele Pacia
+ * @date 2026-12-07
  * @version 1.0
  *
- * @invariant Tutti i campi sono final; se {@code ricorrenteSettimanale} è false,
- * {@code dataTermineRicorrenza} è null.
- * @see ValidazioneService#validaRichiesta(RichiestaPrenotazione)
- * @see PianificatoreSerieEConflitti#generaOccorrenzeSettimanali(RichiestaPrenotazione, model.Aula, model.Docente)
- * @see PrenotazioniService#inserisciPrenotazione(RichiestaPrenotazione)
+ * @invariant Tutti i campi sono final; se ricorrenteSettimanale è false,
+ * dataTermineRicorrenza è null.
+ * @see ValidazioneService::validaRichiesta(RichiestaPrenotazione)
+ * @see PianificatoreSerieEConflitti::generaOccorrenzeSettimanali(RichiestaPrenotazione, Aula, Docente)
+ * @see PrenotazioniService::inserisciPrenotazione(RichiestaPrenotazione)
  */
 public final class RichiestaPrenotazione {
 
@@ -40,7 +40,7 @@ public final class RichiestaPrenotazione {
     private final LocalDate dataTermineRicorrenza;
 
     /**
-     * @brief: Costruisce un DTO immutabile per una richiesta di prenotazione.
+     * @brief Costruisce un DTO immutabile per una richiesta di prenotazione.
      *
      * @param[in] codiceAula Codice identificativo dell'aula richiesta.
      * @param[in] emailDocente Indirizzo e-mail del docente referente.
@@ -51,9 +51,9 @@ public final class RichiestaPrenotazione {
      * @param[in] ricorrenteSettimanale True se la prenotazione si ripete settimanalmente.
      * @param[in] dataTermineRicorrenza Data limite di ricorrenza, oppure null se singola.
      *
-     * @pre Nessun vincolo sintattico imposto prima della validazione in {@link ValidazioneService}.
-     * @post Viene creata un'istanza immutabile di {@link RichiestaPrenotazione}.
-     * @see ValidazioneService#validaRichiesta(RichiestaPrenotazione)
+     * @pre Nessun vincolo sintattico imposto prima della validazione in ValidazioneService.
+     * @post Viene creata un'istanza immutabile di RichiestaPrenotazione.
+     * @see ValidazioneService::validaRichiesta(RichiestaPrenotazione)
      */
     public RichiestaPrenotazione(
             String codiceAula,
@@ -68,29 +68,29 @@ public final class RichiestaPrenotazione {
     }
 
     /**
-     * @brief: Restituisce il codice dell'aula richiesto.
+     * @brief Restituisce il codice dell'aula richiesto.
      *
      * @return Codice dell'aula.
-     * @see #getEmailDocente()
+     * @see getEmailDocente()
      */
     public String getCodiceAula() {
         
     }
 
     /**
-     * @brief: Restituisce l'e-mail del docente associato alla richiesta.
+     * @brief Restituisce l'e-mail del docente associato alla richiesta.
      *
      * @return Indirizzo e-mail del docente.
-     * @see #getCodiceAula()
+     * @see getCodiceAula()
      */
     public String getEmailDocente() {
         
     }
 
     /**
-     * @brief: Restituisce il tipo di attività della prenotazione.
+     * @brief Restituisce il tipo di attività della prenotazione.
      *
-     * @return Valore di {@link TipoAttivita}.
+     * @return Valore di TipoAttivita.
      * @see TipoAttivita
      */
     public TipoAttivita getTipoAttivita() {
@@ -98,7 +98,7 @@ public final class RichiestaPrenotazione {
     }
 
     /**
-     * @brief: Restituisce la denominazione della prenotazione.
+     * @brief Restituisce la denominazione della prenotazione.
      *
      * @return Denominazione testuale.
      */
@@ -107,40 +107,40 @@ public final class RichiestaPrenotazione {
     }
 
     /**
-     * @brief: Restituisce l'istante di inizio della prenotazione.
+     * @brief Restituisce l'istante di inizio della prenotazione.
      *
      * @return Data e ora di inizio.
-     * @see #getFine()
+     * @see getFine()
      */
     public LocalDateTime getInizio() {
         
     }
 
     /**
-     * @brief: Restituisce l'istante di fine della prenotazione.
+     * @brief Restituisce l'istante di fine della prenotazione.
      *
      * @return Data e ora di fine.
-     * @see #getInizio()
+     * @see getInizio()
      */
     public LocalDateTime getFine() {
         
     }
 
     /**
-     * @brief: Indica se la prenotazione ha ricorrenza settimanale.
+     * @brief Indica se la prenotazione ha ricorrenza settimanale.
      *
      * @return True se ricorrente settimanalmente, false se singola.
-     * @see #getDataTermineRicorrenza()
+     * @see getDataTermineRicorrenza()
      */
     public boolean isRicorrenteSettimanale() {
         
     }
 
     /**
-     * @brief: Restituisce la data di termine per le richieste ricorrenti.
+     * @brief Restituisce la data di termine per le richieste ricorrenti.
      *
      * @return Data di termine ricorrenza, oppure null se prenotazione singola.
-     * @see #isRicorrenteSettimanale()
+     * @see isRicorrenteSettimanale()
      */
     public LocalDate getDataTermineRicorrenza() {
         

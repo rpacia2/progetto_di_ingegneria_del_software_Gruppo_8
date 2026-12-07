@@ -127,14 +127,14 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Classe principale dell'applicazione JavaFX incaricata del bootstrap (UC-11). </p>
-<p>Estende <code class="JavaDocCode">javafx.application.Application</code> per gestire l'avvio del runtime grafico e orchestrare il cablaggio delle dipendenze tra livello di persistenza, dominio, servizi e interfaccia utente.</p>
+<p>Estende javafx.application.Application per gestire l'avvio del runtime grafico e orchestrare il cablaggio delle dipendenze tra livello di persistenza, dominio, servizi e interfaccia utente.</p>
 <p>Durante l'avvio:</p><ul>
-<li>Istanzia <code class="JavaDocCode">StreamArchivioRepository</code> e tenta il caricamento dell'archivio.</li>
-<li>In caso di <code class="JavaDocCode">ArchivioException</code>, attiva <code class="JavaDocCode">ArchivioDipartimento.vuotoSolaLettura()</code> senza effettuare alcuna operazione di scrittura o modifica sul disco.</li>
-<li>Assembla i servizi applicativi e carica la vista <code class="JavaDocCode">main.fxml</code> configurando una <code class="JavaDocCode">ControllerFactory</code> dedicata.</li>
-<li>Visualizza lo <code class="JavaDocCode">Stage</code> principale e, qualora l'archivio sia in sola lettura, attiva la relativa modalità sul <code class="JavaDocCode">MainController</code> mostrando un dialogo bloccante con il dettaglio specifico dell'eccezione catturata.</li>
+<li>Istanzia StreamArchivioRepository e tenta il caricamento dell'archivio.</li>
+<li>In caso di ArchivioException, attiva ArchivioDipartimento.vuotoSolaLettura() senza effettuare alcuna operazione di scrittura o modifica sul disco.</li>
+<li>Assembla i servizi applicativi e carica la vista main.fxml configurando una ControllerFactory dedicata.</li>
+<li>Visualizza lo Stage principale e, qualora l'archivio sia in sola lettura, attiva la relativa modalità sul MainController mostrando un dialogo bloccante con il dettaglio specifico dell'eccezione catturata.</li>
 </ul>
-<dl class="section invariant"><dt>Invariant</dt><dd>Nessuna operazione di avvio o gestione di <code class="JavaDocCode">ArchivioException</code> altera lo stato dei file di archivio presenti su disco. </dd>
+<dl class="section invariant"><dt>Invariant</dt><dd>Nessuna operazione di avvio o gestione di ArchivioException altera lo stato dei file di archivio presenti su disco. </dd>
 <dd>
 Lo stato dell'interfaccia grafica riflette sempre la modalità operativa dell'archivio caricato (lettura/scrittura oppure sola lettura).</dd></dl>
 <dl class="section see"><dt>See also</dt><dd>javafx.application.Application </dd>
@@ -143,11 +143,11 @@ javafx.stage.Stage </dd>
 <dd>
 StreamArchivioRepository </dd>
 <dd>
-ArchivioDipartimento#vuotoSolaLettura() </dd>
+ArchivioDipartimento::vuotoSolaLettura() </dd>
 <dd>
 ArchivioException </dd>
 <dd>
-MainController#impostaModalitaSolaLettura(boolean) </dd></dl>
+MainController::impostaModalitaSolaLettura(boolean) </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aef69d4ea9f80ca0791edb876b9504016" name="aef69d4ea9f80ca0791edb876b9504016"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aef69d4ea9f80ca0791edb876b9504016">&#9670;&#160;</a></span>main()</h2>
@@ -173,7 +173,7 @@ MainController#impostaModalitaSolaLettura(boolean) </dd></dl>
 </div><div class="memdoc">
 
 <p>Punto di ingresso standard del programma Java. </p>
-<p>Avvia il ciclo di vita dell'applicazione JavaFX delegando l'inizializzazione al metodo <code class="JavaDocCode">Application.launch(String...)</code>, che a sua volta istanzia <code class="JavaDocCode">MainApp</code> e invoca <code class="JavaDocCode">start(Stage)</code> sul JavaFX Application Thread.</p>
+<p>Avvia il ciclo di vita dell'applicazione JavaFX delegando l'inizializzazione al metodo Application.launch(String...), che a sua volta istanzia <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1app_1_1_main_app.html" title="Classe principale dell&#39;applicazione JavaFX incaricata del bootstrap (UC-11).">MainApp</a> e invoca <a class="el" href="#aa8f94c0695424f6e1ff776ccfea1256d" title="Esegue la sequenza di bootstrap UC-11 e avvia l&#39;interfaccia grafica principale.">start(Stage)</a> sul JavaFX Application Thread.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Argomenti opzionali passati da riga di comando all'avvio della JVM.</td></tr>
@@ -182,11 +182,11 @@ MainController#impostaModalitaSolaLettura(boolean) </dd></dl>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>L'ambiente di esecuzione dispone del runtime JavaFX correttamente configurato. </dd>
 <dd>
-<code class="JavaDocCode">args != null</code>.</dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Il runtime JavaFX viene avviato e il controllo viene trasferito al ciclo di vita di <code class="JavaDocCode">Application</code>, culminando nell'invocazione di <code class="JavaDocCode">start(Stage)</code>.</dd></dl>
+args != null.</dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il runtime JavaFX viene avviato e il controllo viene trasferito al ciclo di vita di Application, culminando nell'invocazione di <a class="el" href="#aa8f94c0695424f6e1ff776ccfea1256d" title="Esegue la sequenza di bootstrap UC-11 e avvia l&#39;interfaccia grafica principale.">start(Stage)</a>.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa8f94c0695424f6e1ff776ccfea1256d" title="Esegue la sequenza di bootstrap UC-11 e avvia l&#39;interfaccia grafica principale.">start(Stage)</a> </dd>
 <dd>
-javafx.application.Application#launch(String...) </dd></dl>
+javafx.application.Application::launch(String...) </dd></dl>
 
 </div>
 </div>
@@ -207,16 +207,16 @@ javafx.application.Application#launch(String...) </dd></dl>
 
 <p>Esegue la sequenza di bootstrap UC-11 e avvia l'interfaccia grafica principale. </p>
 <p>Coordina in sequenza:</p><ol type="1">
-<li>Istanziazione di <code class="JavaDocCode">StreamArchivioRepository</code>.</li>
-<li>Caricamento dell'archivio; in caso di <code class="JavaDocCode">ArchivioException</code>, inizializzazione tramite <code class="JavaDocCode">ArchivioDipartimento.vuotoSolaLettura()</code> senza toccare il disco e conservazione del dettaglio dell'eccezione.</li>
+<li>Istanziazione di StreamArchivioRepository.</li>
+<li>Caricamento dell'archivio; in caso di ArchivioException, inizializzazione tramite ArchivioDipartimento.vuotoSolaLettura() senza toccare il disco e conservazione del dettaglio dell'eccezione.</li>
 <li>Assemblaggio dei servizi applicativi con l'archivio ottenuto.</li>
-<li>Caricamento di <code class="JavaDocCode">main.fxml</code> tramite <code class="JavaDocCode">FXMLLoader</code> configurato con <code class="JavaDocCode">ControllerFactory</code> per l'iniezione delle dipendenze nel <code class="JavaDocCode">MainController</code>.</li>
-<li>Impostazione della scena su <code class="JavaDocCode">primaryStage</code> e sua visualizzazione.</li>
-<li>Se l'applicazione è in modalità sola lettura, invocazione di <code class="JavaDocCode">MainController.impostaModalitaSolaLettura(true)</code> e apertura di un dialogo bloccante associato a <code class="JavaDocCode">primaryStage</code> (<code class="JavaDocCode">initOwner(primaryStage)</code>, <code class="JavaDocCode">showAndWait()</code>) riportante il messaggio specifico dell'eccezione.</li>
+<li>Caricamento di main.fxml tramite FXMLLoader configurato con ControllerFactory per l'iniezione delle dipendenze nel MainController.</li>
+<li>Impostazione della scena su primaryStage e sua visualizzazione.</li>
+<li>Se l'applicazione è in modalità sola lettura, invocazione di MainController.impostaModalitaSolaLettura(true) e apertura di un dialogo bloccante associato a primaryStage (initOwner(primaryStage), showAndWait()) riportante il messaggio specifico dell'eccezione.</li>
 </ol>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">primaryStage</td><td>Finestra principale fornita dal runtime JavaFX, che viene configurata con la scena caricata da <code class="JavaDocCode">main.fxml</code>, mostrata a schermo e utilizzata come owner dell'eventuale dialogo modale di errore.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">primaryStage</td><td>Finestra principale fornita dal runtime JavaFX, che viene configurata con la scena caricata da main.fxml, mostrata a schermo e utilizzata come owner dell'eventuale dialogo modale di errore.</td></tr>
   </table>
   </dd>
 </dl>
@@ -226,25 +226,25 @@ javafx.application.Application#launch(String...) </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondition</dt><dd><code class="JavaDocCode">primaryStage != null</code>. </dd>
+<dl class="section pre"><dt>Precondition</dt><dd>primaryStage != null. </dd>
 <dd>
 Il metodo è eseguito sul JavaFX Application Thread. </dd>
 <dd>
-La risorsa <code class="JavaDocCode">main.fxml</code> è accessibile nel classpath dell'applicazione.</dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><code class="JavaDocCode">primaryStage</code> contiene la scena principale con i controller cablati tramite <code class="JavaDocCode">ControllerFactory</code> ed è visibile (<code class="JavaDocCode">primaryStage.isShowing() == true</code>). </dd>
+La risorsa main.fxml è accessibile nel classpath dell'applicazione.</dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>primaryStage contiene la scena principale con i controller cablati tramite ControllerFactory ed è visibile (primaryStage.isShowing() == true). </dd>
 <dd>
 Se il caricamento dell'archivio ha avuto successo, i servizi operano sui dati caricati in modalità normale. </dd>
 <dd>
-Se si è verificata una <code class="JavaDocCode">ArchivioException</code>, il disco non è stato modificato, l'archivio è in stato <code class="JavaDocCode">ArchivioDipartimento.vuotoSolaLettura()</code>, il controller è stato impostato in sola lettura tramite <code class="JavaDocCode">impostaModalitaSolaLettura(true)</code> e il dialogo bloccante con il dettaglio dell'eccezione è stato mostrato e confermato.</dd></dl>
+Se si è verificata una ArchivioException, il disco non è stato modificato, l'archivio è in stato ArchivioDipartimento.vuotoSolaLettura(), il controller è stato impostato in sola lettura tramite impostaModalitaSolaLettura(true) e il dialogo bloccante con il dettaglio dell'eccezione è stato mostrato e confermato.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#aef69d4ea9f80ca0791edb876b9504016" title="Punto di ingresso standard del programma Java.">main(String[])</a> </dd>
 <dd>
 StreamArchivioRepository </dd>
 <dd>
-ArchivioDipartimento#vuotoSolaLettura() </dd>
+ArchivioDipartimento::vuotoSolaLettura() </dd>
 <dd>
 ArchivioException </dd>
 <dd>
-MainController#impostaModalitaSolaLettura(boolean) </dd>
+MainController::impostaModalitaSolaLettura(boolean) </dd>
 <dd>
 javafx.stage.Stage </dd></dl>
 

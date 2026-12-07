@@ -40,7 +40,7 @@ public class ArchivioException extends Exception {
      * @pre messaggio != null && !messaggio.isBlank()
      * @post getMessage().equals(messaggio) && getCause() == null
      *
-     * @see #ArchivioException(String, Throwable)
+     * @see ArchivioException(String, Throwable)
      */
     public ArchivioException(String messaggio) {
         super(messaggio);
@@ -49,8 +49,8 @@ public class ArchivioException extends Exception {
     /**
      * @brief Costruisce una nuova ArchivioException con messaggio descrittivo e causa originaria.
      *
-     * Utilizzato per incapsulare eccezioni di basso livello come {@link java.io.IOException},
-     * errori di parsing o {@link IllegalArgumentException} sollevate dai costruttori del model.
+     * Utilizzato per incapsulare eccezioni di basso livello come java.io.IOException,
+     * errori di parsing o IllegalArgumentException sollevate dai costruttori del model.
      *
      * @param[in] messaggio Descrizione dettagliata dell'errore verificatosi.
      * @param[in] causa     Eccezione originaria che ha provocato il fallimento.
@@ -59,7 +59,7 @@ public class ArchivioException extends Exception {
      * @pre causa != null
      * @post getMessage().equals(messaggio) && getCause() == causa
      *
-     * @see #ArchivioException(String)
+     * @see ArchivioException(String)
      */
     public ArchivioException(String messaggio, Throwable causa) {
         super(messaggio, causa);

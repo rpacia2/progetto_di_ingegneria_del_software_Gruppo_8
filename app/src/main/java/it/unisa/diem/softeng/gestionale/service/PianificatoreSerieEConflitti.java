@@ -11,16 +11,16 @@ import it.unisa.diem.softeng.gestionale.model.Aula;
 import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.Prenotazione;
 /**
- * @file: PianificatoreSerieEConflitti.java
+ * @file PianificatoreSerieEConflitti.java
  *
- * @brief: Componente di pianificazione delle serie settimanali, filtro temporale e controllo conflitti.
+ * @brief Componente di pianificazione delle serie settimanali, filtro temporale e controllo conflitti.
  *
  * Gestisce la generazione delle occorrenze settimanali (PR-03), il rilevamento di
  * sovrapposizioni temporali (PR-02, FI15-FI17) e il filtraggio delle serie a partire
  * da un istante o da una data inclusiva (FI14.1, FI14.2).
  *
- * @author: Raffaele Pacia
- * @date: 2026-12-07
+ * @author Raffaele Pacia
+ * @date 2026-12-07
  * @version 1.0
  *
  * @invariant Tutte le occorrenze generate preservano durata e orari dell'intervallo iniziale.
@@ -31,7 +31,7 @@ import it.unisa.diem.softeng.gestionale.model.Prenotazione;
 public class PianificatoreSerieEConflitti {
 
     /**
-     * @brief: Costruisce un'istanza di PianificatoreSerieEConflitti.
+     * @brief Costruisce un'istanza di PianificatoreSerieEConflitti.
      *
      * @post L'istanza è pronta per generare occorrenze, filtrare serie e rilevare conflitti.
      */
@@ -39,9 +39,9 @@ public class PianificatoreSerieEConflitti {
     }
 
     /**
-     * @brief: Verifica se una prenotazione si sovrappone all'intervallo [inizio, fine).
+     * @brief Verifica se una prenotazione si sovrappone all'intervallo [inizio, fine).
      *
-     * Delega direttamente a {@link Prenotazione#siSovrapponeA(LocalDateTime, LocalDateTime)}.
+     * Delega direttamente a Prenotazione::siSovrapponeA(LocalDateTime, LocalDateTime).
      *
      * @param[in] p Prenotazione esistente o occorrenza da confrontare.
      * @param[in] inizio Estremo inferiore dell'intervallo da verificare.
@@ -49,26 +49,26 @@ public class PianificatoreSerieEConflitti {
      * @return True se esiste sovrapposizione temporale, false altrimenti.
      *
      * @pre p, inizio e fine non devono essere null; fine deve essere successiva a inizio.
-     * @post L'esito riflette la sovrapposizione calcolata da {@link Prenotazione#siSovrapponeA}.
-     * @see Prenotazione#siSovrapponeA(LocalDateTime, LocalDateTime)
+     * @post L'esito riflette la sovrapposizione calcolata da Prenotazione::siSovrapponeA.
+     * @see Prenotazione::siSovrapponeA(LocalDateTime, LocalDateTime)
      */
     public boolean esisteSovrapposizione(Prenotazione p, LocalDateTime inizio, LocalDateTime fine) {
     }
 
     /**
-     * @brief: Genera la lista delle occorrenze settimanali a partire da una richiesta validata (PR-03).
+     * @brief Genera la lista delle occorrenze settimanali a partire da una richiesta validata (PR-03).
      *
      * Trasla inizio e fine di 7 giorni alla volta preservando orari e durata; include ogni
-     * occorrenza con data di inizio minore o uguale a {@code dataTermineRicorrenza} (anche se
+     * occorrenza con data di inizio minore o uguale a dataTermineRicorrenza (anche se
      * la data di fine supera il termine), copia il termine originale su ogni occorrenza e
-     * assegna UUID a {@code idOccorrenza} e un {@code idSerie} condiviso se la richiesta è ricorrente.
+     * assegna UUID a idOccorrenza e un idSerie condiviso se la richiesta è ricorrente.
      *
      * @param[in] richiesta Richiesta di prenotazione già validata e normalizzata.
-     * @param[in] aula Entità {@link Aula} associata.
-     * @param[in] docente Entità {@link Docente} associata.
-     * @return Lista ordinata delle {@link Prenotazione} generate.
+     * @param[in] aula Entità Aula associata.
+     * @param[in] docente Entità Docente associata.
+     * @return Lista ordinata delle Prenotazione generate.
      *
-     * @pre richiesta è stata validata tramite {@link ValidazioneService#validaRichiesta(RichiestaPrenotazione)};
+     * @pre richiesta è stata validata tramite ValidazioneService::validaRichiesta(RichiestaPrenotazione);
      * aula e docente non sono null.
      * @post Ogni occorrenza ha idOccorrenza univoco; se ricorrente, tutte condividono lo stesso idSerie.
      * @see RichiestaPrenotazione
@@ -80,10 +80,10 @@ public class PianificatoreSerieEConflitti {
     }
 
     /**
-     * @brief: Verifica conflitti interni tra le occorrenze di una stessa serie.
+     * @brief Verifica conflitti interni tra le occorrenze di una stessa serie.
      *
      * Controlla sovrapposizioni interne tra occorrenze e intercetta serie con singole
-     * occorrenze multi-giorno di durata superiore a 7 giorni, sollevando {@link DominioException}
+     * occorrenze multi-giorno di durata superiore a 7 giorni, sollevando DominioException
      * con indicazione di risorsa e intervallo.
      *
      * @param[in] serie Lista delle occorrenze della serie da controllare.
@@ -91,17 +91,17 @@ public class PianificatoreSerieEConflitti {
      *
      * @pre serie non deve essere null.
      * @post Se non solleva eccezione, non vi sono conflitti interni nella serie.
-     * @see #verificaConflittiConArchivio(List, List)
+     * @see verificaConflittiConArchivio(List, List)
      * @see DominioException
      */
     public void verificaConflittiInterni(List<Prenotazione> serie) throws DominioException {
     }
 
     /**
-     * @brief: Verifica conflitti tra le nuove occorrenze e le prenotazioni già presenti in archivio.
+     * @brief Verifica conflitti tra le nuove occorrenze e le prenotazioni già presenti in archivio.
      *
-     * Confronta le occorrenze che condividono aula o docente tramite {@link #esisteSovrapposizione}
-     * e solleva {@link DominioException} indicando risorsa e intervallo in conflitto.
+     * Confronta le occorrenze che condividono aula o docente tramite esisteSovrapposizione
+     * e solleva DominioException indicando risorsa e intervallo in conflitto.
      *
      * @param[in] nuove Nuove occorrenze da inserire.
      * @param[in] esistenti Prenotazioni già presenti nell'archivio.
@@ -109,7 +109,7 @@ public class PianificatoreSerieEConflitti {
      *
      * @pre nuove ed esistenti non devono essere null.
      * @post Se non solleva eccezione, nessuna nuova occorrenza collide con quelle esistenti.
-     * @see #esisteSovrapposizione(Prenotazione, LocalDateTime, LocalDateTime)
+     * @see esisteSovrapposizione(Prenotazione, LocalDateTime, LocalDateTime)
      * @see DominioException
      */
     public void verificaConflittiConArchivio(List<Prenotazione> nuove, List<Prenotazione> esistenti)
@@ -117,23 +117,23 @@ public class PianificatoreSerieEConflitti {
     }
 
     /**
-     * @brief: Filtra le occorrenze di una serie con inizio maggiore o uguale a una soglia temporale (FI14.1).
+     * @brief Filtra le occorrenze di una serie con inizio maggiore o uguale a una soglia temporale (FI14.1).
      *
      * @param[in] serie Lista di prenotazioni da filtrare.
-     * @param[in] soglia Istante minimo inclusivo ({@code inizio >= soglia}).
+     * @param[in] soglia Istante minimo inclusivo (inizio >= soglia).
      * @return Lista delle prenotazioni che soddisfano la condizione temporale.
      *
      * @pre serie e soglia non devono essere null.
-     * @post Ogni elemento restituito ha {@code !p.getInizio().isBefore(soglia)}.
-     * @see PrenotazioniService#cancellaSerieDaIstanteConferma(String, LocalDateTime)
+     * @post Ogni elemento restituito ha !p.getInizio().isBefore(soglia).
+     * @see PrenotazioniService::cancellaSerieDaIstanteConferma(String, LocalDateTime)
      */
     public List<Prenotazione> filtraDaIstanteInclusivo(List<Prenotazione> serie, LocalDateTime soglia) {
     }
 
     /**
-     * @brief: Filtra le occorrenze di una serie a partire da una data inclusiva (FI14.2).
+     * @brief Filtra le occorrenze di una serie a partire da una data inclusiva (FI14.2).
      *
-     * Mantiene le occorrenze per cui {@code !p.getInizio().toLocalDate().isBefore(dataDa)}.
+     * Mantiene le occorrenze per cui !p.getInizio().toLocalDate().isBefore(dataDa).
      *
      * @param[in] serie Lista di prenotazioni da filtrare.
      * @param[in] dataDa Data minima inclusiva.
@@ -141,7 +141,7 @@ public class PianificatoreSerieEConflitti {
      *
      * @pre serie e dataDa non devono essere null.
      * @post Ogni elemento restituito ha data di inizio maggiore o uguale a dataDa.
-     * @see PrenotazioniService#cancellaSerieDaData(String, LocalDate)
+     * @see PrenotazioniService::cancellaSerieDaData(String, LocalDate)
      */
     public List<Prenotazione> filtraDaDataInclusiva(List<Prenotazione> serie, LocalDate dataDa) {
     }

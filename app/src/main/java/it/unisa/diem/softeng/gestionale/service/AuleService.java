@@ -11,19 +11,19 @@ import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
 
 /**
- * @file: AuleService.java
+ * @file AuleService.java
  *
- * @brief: Servizio applicativo per la gestione, ricerca e consultazione delle aule.
+ * @brief Servizio applicativo per la gestione, ricerca e consultazione delle aule.
  *
  * Coordina validazione, regole di dominio, snapshot/rollback in memoria e persistenza
  * atomica per le operazioni sulle aule, restituendo sempre risultati deterministici.
  *
- * @author: Raffaele Pacia
- * @date: 2026-12-07
+ * @author Raffaele Pacia
+ * @date 2026-12-07
  * @version 1.0
  *
  * @invariant archivio, repository e validatore sono non nulli; le operazioni di scrittura
- * rispettano la modalità sola lettura e il rollback su {@link ArchivioException}.
+ * rispettano la modalità sola lettura e il rollback su ArchivioException.
  * @see ArchivioDipartimento
  * @see ValidazioneService
  * @see DominioException
@@ -36,10 +36,10 @@ public class AuleService {
     private final ValidazioneService validatore;
 
     /**
-     * @brief: Costruisce il servizio per la gestione delle aule.
+     * @brief Costruisce il servizio per la gestione delle aule.
      *
      * @param[in] archivio Stato in memoria dell'archivio dipartimentale.
-     * @param[inout] repository Componente di persistenza su cui salvare l'archivio.
+     * @param[in] repository Componente di persistenza su cui salvare l'archivio.
      * @param[in] validatore Servizio di validazione e normalizzazione dati.
      *
      * @pre archivio, repository e validatore non devono essere null.
@@ -52,7 +52,7 @@ public class AuleService {
     }
 
     /**
-     * @brief: Inserisce una nuova aula nell'archivio e persiste la modifica.
+     * @brief Inserisce una nuova aula nell'archivio e persiste la modifica.
      *
      * @param[in] codice Codice identificativo dell'aula.
      * @param[in] nome Nome dell'aula.
@@ -65,7 +65,7 @@ public class AuleService {
      *
      * @pre !archivio.isSolaLettura() e codice non già presente in archivio.
      * @post L'aula è presente in archivio e salvata su repository, oppure ripristinata in caso di errore.
-     * @see ValidazioneService#validaDatiAula(String, String, String, int, int)
+     * @see ValidazioneService::validaDatiAula(String, String, String, int, int)
      * @see SalvataggioException
      */
     public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza)
@@ -74,7 +74,7 @@ public class AuleService {
     }
 
     /**
-     * @brief: Modifica i dati di un'aula esistente e persiste l'aggiornamento.
+     * @brief Modifica i dati di un'aula esistente e persiste l'aggiornamento.
      *
      * @param[in] codiceEsistente Codice dell'aula da modificare.
      * @param[in] nuovoNome Nuovo nome dell'aula.
@@ -87,7 +87,7 @@ public class AuleService {
      *
      * @pre !archivio.isSolaLettura() e l'aula identificata da codiceEsistente esiste.
      * @post I dati dell'aula sono aggiornati e persistiti, oppure ripristinati tramite snapshot.
-     * @see #inserisciAula(String, String, String, int, int)
+     * @see inserisciAula(String, String, String, int, int)
      */
     public void modificaAula(
             String codiceEsistente,
@@ -100,7 +100,7 @@ public class AuleService {
     }
 
     /**
-     * @brief: Elimina un'aula se non ha prenotazioni associate, incluse quelle passate (FI3/Q2).
+     * @brief Elimina un'aula se non ha prenotazioni associate, incluse quelle passate (FI3/Q2).
      *
      * @param[in] codice Codice dell'aula da eliminare.
      * @throws ValidazioneException Se il codice aula non è valido.
@@ -118,21 +118,21 @@ public class AuleService {
     }
 
     /**
-     * @brief: Restituisce tutte le aule ordinate lessicograficamente in senso crescente per codice.
+     * @brief Restituisce tutte le aule ordinate lessicograficamente in senso crescente per codice.
      *
      * Evita dipendenze dall'ordine di iterazione di strutture hash nella GUI e nei test.
      *
-     * @return Lista immutabile o ordinata delle {@link Aula} per codice crescente.
+     * @return Lista immutabile o ordinata delle Aula per codice crescente.
      *
      * @pre archivio inizializzato.
      * @post La lista è ordinata in ordine lessicografico crescente sul codice aula.
-     * @see #cercaAule(String, String, Integer, boolean)
+     * @see cercaAule(String, String, Integer, boolean)
      */
     public List<Aula> getTutteLeAule() {
     }
 
     /**
-     * @brief: Cerca aule combinando filtri in AND con ordinamento deterministico per codice.
+     * @brief Cerca aule combinando filtri in AND con ordinamento deterministico per codice.
      *
      * Supporta nome (case-insensitive esatto o sottostringa, FI5.1), codice esatto
      * case-sensitive e capienza minima validata (PR-01).
@@ -146,8 +146,8 @@ public class AuleService {
      *
      * @pre capienzaMinima null oppure >= 0.
      * @post Le aule restituite soddisfano tutti i filtri attivi e sono ordinate per codice.
-     * @see ValidazioneService#validaCapienzaMinima(Integer)
-     * @see #getTutteLeAule()
+     * @see ValidazioneService::validaCapienzaMinima(Integer)
+     * @see getTutteLeAule()
      */
     public List<Aula> cercaAule(
             String filtroNome,

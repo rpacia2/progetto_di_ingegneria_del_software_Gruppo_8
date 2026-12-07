@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_salvataggio_e
 </div><!--header-->
 <div class="contents">
 
-<p>: Eccezione controllata per il fallimento della persistenza dopo rollback in memoria.  
+<p>Eccezione controllata per il fallimento della persistenza dopo rollback in memoria.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;</code><br />
 </div><table class="memberdecls">
@@ -121,12 +121,12 @@ Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2ESalvataggioException" id="r_it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2ESalvataggioException"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_salvataggio_exception.html">it.unisa.diem.softeng.gestionale.service.SalvataggioException</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>: Eccezione controllata per il fallimento della persistenza dopo rollback in memoria. </p>
-<p>Estende <code><a class="el" href="">DominioException</a></code> e segnala il fallimento del salvataggio su repository a seguito del ripristino dello stato in memoria tramite snapshot (FI21.4). Incapsula <code><a class="el" href="">ArchivioException</a></code> come causa accessibile tramite <code><a class="el" href="">getCause()</a></code>, isolando i controller dallo strato di persistenza.</p>
-<dl class="section author"><dt>Author</dt><dd>: Raffaele Pacia </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>: 2026-12-07 </dd></dl>
+<div class="textblock"><p>Eccezione controllata per il fallimento della persistenza dopo rollback in memoria. </p>
+<p>Estende DominioException e segnala il fallimento del salvataggio su repository a seguito del ripristino dello stato in memoria tramite snapshot (FI21.4). Incapsula ArchivioException come causa accessibile tramite getCause(), isolando i controller dallo strato di persistenza.</p>
+<dl class="section author"><dt>Author</dt><dd>Raffaele Pacia </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-07 </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.0</dd></dl>
-<dl class="section invariant"><dt>Invariant</dt><dd><code><a class="el" href="">getCause()</a></code> è un'istanza di <code><a class="el" href="">ArchivioException</a></code> quando generata da errore di persistenza. </dd></dl>
+<dl class="section invariant"><dt>Invariant</dt><dd>getCause() è un'istanza di ArchivioException quando generata da errore di persistenza. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd>DominioException </dd>
 <dd>
 ArchivioException </dd></dl>

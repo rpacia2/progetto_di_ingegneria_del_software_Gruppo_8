@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_validazione_s
 </div><!--header-->
 <div class="contents">
 
-<p>: Servizio stateless di validazione applicativa e normalizzazione input.  
+<p>Servizio stateless di validazione applicativa e normalizzazione input.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalDateTime;</code><br />
@@ -121,25 +121,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_validazione_s
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2EValidazioneService" id="r_it_2Eunisa_2Ediem_2Esofteng_2Egestionale_2Eservice_2EValidazioneService"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_service.html">it.unisa.diem.softeng.gestionale.service.ValidazioneService</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ad116637240ce859abbfb1076706fe431" id="r_ad116637240ce859abbfb1076706fe431"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad116637240ce859abbfb1076706fe431">it.unisa.diem.softeng.gestionale.service.validaDatiDocente</a> (String email, String nome, String cognome)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:ad116637240ce859abbfb1076706fe431"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Valida i dati completi di un docente (ED1.2).  <br /></td></tr>
-<tr class="memitem:a2e652b1de410cc3da44b480dfbbed188" id="r_a2e652b1de410cc3da44b480dfbbed188"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2e652b1de410cc3da44b480dfbbed188">it.unisa.diem.softeng.gestionale.service.validaCapienzaMinima</a> (Integer valore)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a2e652b1de410cc3da44b480dfbbed188"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Valida il filtro opzionale di capienza minima.  <br /></td></tr>
-<tr class="memitem:a7360f1a115acb8c5ff4a86f24cb380e5" id="r_a7360f1a115acb8c5ff4a86f24cb380e5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7360f1a115acb8c5ff4a86f24cb380e5">it.unisa.diem.softeng.gestionale.service.validaIntervallo</a> (LocalDateTime inizio, LocalDateTime fine)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a7360f1a115acb8c5ff4a86f24cb380e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Valida un intervallo temporale delegando a <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_prenotazione.html#a5c3155cbe8e9cd758309cfd994e613e0">Prenotazione#validaIntervallo(LocalDateTime, LocalDateTime)</a></code>.  <br /></td></tr>
-<tr class="memitem:ac3374317a34c86b017a662419e32d371" id="r_ac3374317a34c86b017a662419e32d371"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac3374317a34c86b017a662419e32d371">it.unisa.diem.softeng.gestionale.service.validaFasciaOraria</a> (LocalDate data, LocalTime oraInizio, LocalTime oraFine)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:ac3374317a34c86b017a662419e32d371"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Valida una fascia oraria giornaliera per la ricerca disponibilità (UC-07).  <br /></td></tr>
-<tr class="memitem:ae36c49a51c5c1dba1232a0405ee1de70" id="r_ae36c49a51c5c1dba1232a0405ee1de70"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_richiesta_prenotazione.html">RichiestaPrenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae36c49a51c5c1dba1232a0405ee1de70">it.unisa.diem.softeng.gestionale.service.validaRichiesta</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_richiesta_prenotazione.html">RichiestaPrenotazione</a> r)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:ae36c49a51c5c1dba1232a0405ee1de70"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Valida e normalizza una <code><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_richiesta_prenotazione.html">RichiestaPrenotazione</a></code> (PR-03, UC-08 5a).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>: Servizio stateless di validazione applicativa e normalizzazione input. </p>
-<p>Funge da punto centrale di validazione per i dati provenienti dalla GUI e converte le <code><a class="el" href="">IllegalArgumentException</a></code> sollevate dagli invarianti delle entità del model in <code><a class="el" href="">ValidazioneException</a></code>, evitando duplicazioni di regole sintattiche.</p>
-<dl class="section author"><dt>Author</dt><dd>: Raffaele Pacia </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>: 2026-12-07 </dd></dl>
+<div class="textblock"><p>Servizio stateless di validazione applicativa e normalizzazione input. </p>
+<p>Funge da punto centrale di validazione per i dati provenienti dalla GUI e converte le IllegalArgumentException sollevate dagli invarianti delle entità del model in ValidazioneException, evitando duplicazioni di regole sintattiche.</p>
+<dl class="section author"><dt>Author</dt><dd>Raffaele Pacia </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-07 </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.0</dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>La classe non mantiene stato mutabile tra le invocazioni. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd>ValidazioneException </dd>
@@ -151,214 +138,7 @@ Aula </dd>
 Docente </dd>
 <dd>
 Prenotazione </dd></dl>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a2e652b1de410cc3da44b480dfbbed188" name="a2e652b1de410cc3da44b480dfbbed188"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e652b1de410cc3da44b480dfbbed188">&#9670;&#160;</a></span>validaCapienzaMinima()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.gestionale.service.validaCapienzaMinima </td>
-          <td>(</td>
-          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>valore</em></span></td><td>)</td>
-          <td> throws ValidazioneException</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>: Valida il filtro opzionale di capienza minima. </p>
-<p>Ammette valore null (nessun vincolo minimo) ma rifiuta valori negativi.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">valore</td><td>Capienza minima richiesta, oppure null. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">ValidazioneException</td><td>Se valore è minore di zero.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Se non solleva eccezione, valore è null oppure non negativo. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>AuleService#cercaAule(String, String, Integer, boolean) </dd></dl>
-
-</div>
-</div>
-<a id="ad116637240ce859abbfb1076706fe431" name="ad116637240ce859abbfb1076706fe431"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad116637240ce859abbfb1076706fe431">&#9670;&#160;</a></span>validaDatiDocente()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.gestionale.service.validaDatiDocente </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>cognome</em></span>&#160;) throws ValidazioneException</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>: Valida i dati completi di un docente (ED1.2). </p>
-<p>Controlla e-mail, nome e cognome in coerenza con i vincoli del costruttore di <code><a class="el" href="">Docente</a></code>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo e-mail del docente. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome del docente. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cognome</td><td>Cognome del docente. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">ValidazioneException</td><td>Se uno o più dati del docente non sono validi.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd>email, nome e cognome devono soddisfare i vincoli di <code><a class="el" href="">Docente</a></code>. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>I dati risultano validi secondo il modello del docente. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>Docente </dd>
-<dd>
-DocentiService#inserisciDocente(String, String, String) </dd></dl>
-
-</div>
-</div>
-<a id="ac3374317a34c86b017a662419e32d371" name="ac3374317a34c86b017a662419e32d371"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac3374317a34c86b017a662419e32d371">&#9670;&#160;</a></span>validaFasciaOraria()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.gestionale.service.validaFasciaOraria </td>
-          <td>(</td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>&#160;) throws ValidazioneException</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>: Valida una fascia oraria giornaliera per la ricerca disponibilità (UC-07). </p>
-<p>Controlla che data, oraInizio e oraFine siano non nulli e che oraFine sia successiva a oraInizio.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data di riferimento. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Ora di inizio della fascia. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Ora di fine della fascia. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">ValidazioneException</td><td>Se i parametri sono nulli o oraFine non è successiva a oraInizio.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd>oraFine.isAfter(oraInizio). </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>La fascia oraria è sintatticamente valida. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>PrenotazioniService#cercaAuleDisponibili(LocalDate, LocalTime, LocalTime) </dd></dl>
-
-</div>
-</div>
-<a id="a7360f1a115acb8c5ff4a86f24cb380e5" name="a7360f1a115acb8c5ff4a86f24cb380e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7360f1a115acb8c5ff4a86f24cb380e5">&#9670;&#160;</a></span>validaIntervallo()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.gestionale.service.validaIntervallo </td>
-          <td>(</td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span>&#160;) throws ValidazioneException</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>: Valida un intervallo temporale delegando a <code><a class="el" href="">Prenotazione#validaIntervallo(LocalDateTime, LocalDateTime)</a></code>. </p>
-<p>Verifica che l'istante di fine sia successivo all'istante di inizio (FI19).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">inizio</td><td>Istante iniziale dell'intervallo. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">fine</td><td>Istante finale dell'intervallo. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">ValidazioneException</td><td>Se inizio o fine sono null oppure fine non è successiva a inizio.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd>fine.isAfter(inizio). </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>L'intervallo temporale è valido. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>Prenotazione#validaIntervallo(LocalDateTime, LocalDateTime) </dd></dl>
-
-</div>
-</div>
-<a id="ae36c49a51c5c1dba1232a0405ee1de70" name="ae36c49a51c5c1dba1232a0405ee1de70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae36c49a51c5c1dba1232a0405ee1de70">&#9670;&#160;</a></span>validaRichiesta()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">RichiestaPrenotazione it.unisa.diem.softeng.gestionale.service.validaRichiesta </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_richiesta_prenotazione.html">RichiestaPrenotazione</a></td>          <td class="paramname"><span class="paramname"><em>r</em></span></td><td>)</td>
-          <td> throws ValidazioneException</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>: Valida e normalizza una <code><a class="el" href="">RichiestaPrenotazione</a></code> (PR-03, UC-08 5a). </p>
-<p>Controlla campi obbligatori, intervallo temporale e, in caso di richiesta ricorrente settimanale, che <code class="JavaDocCode">dataTermineRicorrenza</code> non sia null né precedente alla data di inizio.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Richiesta di prenotazione da validare. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Nuova <code><a class="el" href="">RichiestaPrenotazione</a></code> con campi normalizzati. </dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">ValidazioneException</td><td>Se la richiesta o i suoi parametri non sono validi.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section pre"><dt>Precondition</dt><dd>r non deve essere null. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>Restituisce una richiesta normalizzata pronta per la pianificazione. </dd></dl>
-<dl class="section see"><dt>See also</dt><dd>RichiestaPrenotazione </dd>
-<dd>
-PrenotazioniService#inserisciPrenotazione(RichiestaPrenotazione) </dd></dl>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

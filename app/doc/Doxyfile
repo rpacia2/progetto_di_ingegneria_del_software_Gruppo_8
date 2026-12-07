@@ -358,7 +358,7 @@ WARN_LOGFILE           =
 #---------------------------------------------------------------------------
 
 
-INPUT                  = C:/Users/Raffa/Documents/NetBeansProjects/esameIngegneriaDelSoftware/app
+INPUT                  = C:/Users/Raffa/Documents/NetBeansProjects/esameIngegneriaDelSoftware/app/src
 
 
 INPUT_ENCODING         = UTF-8
