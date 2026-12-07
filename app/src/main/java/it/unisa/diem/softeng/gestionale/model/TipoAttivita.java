@@ -1,14 +1,27 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file TipoAttivita.java
+ * @brief Definizione dell'enumerazione per le tipologie di attivita' prenotabili.
+ *
+ * Rappresenta le categorie ammesse per una prenotazione universitaria (ED1.3, PR-02),
+ * garantendo per costruzione che la tipologia sia sempre valorizzata e serializzabile
+ * tramite il nome esatto della costante.
+ *
+ * @author Luigi Russo
+ * @date 07/12/2026
+ * @version 1.0
  */
 package it.unisa.diem.softeng.gestionale.model;
 
 /**
+ * @brief Tipologia dell'attivita' associata a una prenotazione (ED1.3, PR-02).
  *
- * @author Raffa
+ * @invariant Ogni istanza corrisponde esclusivamente a una delle costanti definite:
+ * LEZIONE, ESAME, SEMINARIO, ALTRA.
+ * @see Prenotazione
  */
-public class TipoAttivita {
-    
+public enum TipoAttivita {
+    LEZIONE,
+    ESAME,
+    SEMINARIO,
+    ALTRA
 }
