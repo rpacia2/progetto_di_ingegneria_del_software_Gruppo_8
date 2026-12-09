@@ -1,0 +1,7 @@
+var searchData=
+[
+  ['docente_0',['Docente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html#abcd8136309ae43a8356b3d38f6b1422d',1,'it.unisa.diem.softeng.gestionale.model.Docente.Docente(String email, String nome, String cognome)'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1model_1_1_docente.html#a751685b2234f1d2f409a2870b9154482',1,'it.unisa.diem.softeng.gestionale.model.Docente.Docente(Docente altro)']]],
+  ['docenticontroller_1',['DocentiController',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1controller_1_1_docenti_controller.html#a64a1ca02b474da88908d0264bcbc1807',1,'it::unisa::diem::softeng::gestionale::controller::DocentiController']]],
+  ['docentiservice_2',['DocentiService',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_docenti_service.html#a4807a13c22257d7bceea36c299d9c9b7',1,'it::unisa::diem::softeng::gestionale::service::DocentiService']]],
+  ['dominioexception_3',['DominioException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_dominio_exception.html#ad17ad7c5de205b2f40935d239da6dc57',1,'it.unisa.diem.softeng.gestionale.service.DominioException.DominioException(String message)'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1gestionale_1_1service_1_1_dominio_exception.html#adec4bc7511d2c78e02c6f3c29f8dfb41',1,'it.unisa.diem.softeng.gestionale.service.DominioException.DominioException(String message, Throwable cause)']]]
+];
