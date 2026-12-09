@@ -44,7 +44,27 @@ public class Docente {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public static String normalizzaEmail(String email) {
-        return null;
+         if (email == null) {
+            throw new IllegalArgumentException("L'indirizzo e-mail non può essere nullo.");
+        }
+        String norm = email.trim().toLowerCase(Locale.ROOT);
+        if (norm.isEmpty()) {
+            throw new IllegalArgumentException("L'indirizzo e-mail non può essere vuoto.");
+        }
+        for (int i = 0; i < norm.length(); i++) {
+            if (Character.isWhitespace(norm.charAt(i))) {
+                throw new IllegalArgumentException("L'indirizzo e-mail non può contenere spazi.");
+            }
+        }
+        int atIndex = norm.indexOf('@');
+        if (atIndex <= 0 || atIndex != norm.lastIndexOf('@') || atIndex == norm.length() - 1) {
+            throw new IllegalArgumentException("Formato e-mail non valido: sintassi '@' errata.");
+        }
+        String dominio = norm.substring(atIndex + 1);
+        if (!dominio.contains(".") || dominio.startsWith(".") || dominio.endsWith(".") || dominio.contains("..")) {
+            throw new IllegalArgumentException("Formato e-mail non valido: dominio non valido.");
+        }
+        return norm;
     }
 
     /**
@@ -65,7 +85,9 @@ public class Docente {
      * @see normalizzaEmail(String)
      */
     public Docente(String email, String nome, String cognome) {
-        this.email = null;
+        this.email = normalizzaEmail(email);
+        setNome(nome);
+        setCognome(cognome);
     }
 
     /**
@@ -81,7 +103,12 @@ public class Docente {
      * @see ArchivioDipartimento::creaCopiaDiSicurezza()
      */
     public Docente(Docente altro) {
-        this.email = null;
+        if (altro == null) {
+            throw new IllegalArgumentException("Il docente da copiare non può essere nullo.");
+        }
+        this.email = altro.email;
+        this.nome = altro.nome;
+        this.cognome = altro.cognome;
     }
 
     /**
@@ -124,7 +151,10 @@ public class Docente {
      * @see ArchivioDipartimento::modificaDocente(String, String, String)
      */
     void setNome(String nome) {
-
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome del docente non può essere nullo o vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -140,7 +170,10 @@ public class Docente {
      * @see ArchivioDipartimento::modificaDocente(String, String, String)
      */
     void setCognome(String cognome) {
-
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il cognome del docente non può essere nullo o vuoto.");
+        }
+        this.cognome = cognome.trim();
     }
 
     /**
@@ -151,7 +184,10 @@ public class Docente {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) return true;
+        if (!(o instanceof Docente)) return false;
+        Docente docente = (Docente) o;
+        return Objects.equals(email, docente.email);
     }
 
     /**
@@ -161,6 +197,17 @@ public class Docente {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(email);
+    }
+    /**
+    @brief Restituisce una stringa contenente nome, cognome e email del docente.
+    * return Stringa creata tramite concatenazione di email, nome e cognome
+    * @see getNome()
+    * @see getEmail()
+    * @see getCognome()
+    */
+    @Override
+    public String toString() {
+        return email + " (" + cognome + " " + nome + ")";
     }
 }
