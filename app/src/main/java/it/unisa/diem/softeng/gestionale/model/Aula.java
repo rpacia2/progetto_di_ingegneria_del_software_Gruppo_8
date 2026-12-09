@@ -48,7 +48,14 @@ public class Aula {
      */
     
     public static String normalizzaCodice(String codice) {
-        return null;
+        if (codice == null) {
+            throw new IllegalArgumentException("Il codice aula non può essere nullo.");
+        }
+        String norm = codice.trim();
+        if (norm.isEmpty()) {
+            throw new IllegalArgumentException("Il codice aula non può essere vuoto.");
+        }
+        return norm;
     }
 
     /**
@@ -72,7 +79,11 @@ public class Aula {
      * @see normalizzaCodice(String)
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
-        this.codice = null;
+        this.codice = normalizzaCodice(codice);
+        setNome(nome);
+        setEdificio(edificio);
+        setPiano(piano);
+        setCapienza(capienza);
     }
 
     /**
@@ -88,7 +99,14 @@ public class Aula {
      * @see ArchivioDipartimento::creaCopiaDiSicurezza()
      */
     public Aula(Aula altra) {
-        this.codice = null;
+        if (altra == null) {
+            throw new IllegalArgumentException("L'aula da copiare non può essere nulla.");
+        }
+        this.codice = altra.codice;
+        this.nome = altra.nome;
+        this.edificio = altra.edificio;
+        this.piano = altra.piano;
+        this.capienza = altra.capienza;
     }
 
     /**
@@ -97,7 +115,7 @@ public class Aula {
      * @post Il valore restituito non e' mai null ne' vuoto.
      */
     public String getCodice() {
-        return null;
+        return codice;
     }
 
     /**
@@ -106,7 +124,7 @@ public class Aula {
      * @post Il valore restituito non e' mai null ne' vuoto.
      */
     public String getNome(){
-        return null;
+        return nome;
     }
 
     /**
@@ -115,7 +133,7 @@ public class Aula {
      * @post Il valore restituito non e' mai null ne' vuoto.
      */
     public String getEdificio() {
-        return null;
+        return edificio;
     }
 
     /**
@@ -123,7 +141,7 @@ public class Aula {
      * @return Il numero del piano.
      */
     public int getPiano() {
-        return 0;
+        return piano;
     }
 
     /**
@@ -132,7 +150,7 @@ public class Aula {
      * @post Il valore restituito e' strettamente maggiore di 0.
      */
     public int getCapienza() {
-        return 0;
+        return capienza;
     }
 
     /**
@@ -149,7 +167,10 @@ public class Aula {
      * @see ArchivioDipartimento::modificaAula(String, String, String, int, int)
      */
     void setNome(String nome) {
-
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -165,7 +186,10 @@ public class Aula {
      * @see ArchivioDipartimento::modificaAula(String, String, String, int, int)
      */
     void setEdificio(String edificio) {
-
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere nullo o vuoto.");
+        }
+        this.edificio = edificio.trim();
     }
 
     /**
@@ -178,7 +202,7 @@ public class Aula {
      * @see ArchivioDipartimento::modificaAula(String, String, String, int, int)
      */ 
     void setPiano(int piano) {
-
+        this.piano=piano;
     }
 
     /**
@@ -194,7 +218,10 @@ public class Aula {
      * @see ArchivioDipartimento::modificaAula(String, String, String, int, int)
      */
     void setCapienza(int capienza) {
-
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        this.capienza = capienza;
     }
 
     /**
@@ -205,7 +232,10 @@ public class Aula {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) return true;
+        if (!(o instanceof Aula)) return false;
+        Aula aula = (Aula) o;
+        return Objects.equals(codice, aula.codice);
     }
 
     /**
@@ -215,6 +245,16 @@ public class Aula {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(codice);
+    }
+    
+    /**
+    * @brief Restituisce una stringa contenente nome e codice dell'aula.
+    * return Stringa creata tramite concatenzaione di nome e codice
+    * @see getNome()
+    * @see getCodice()
+    */
+    public String toString() {
+        return codice + " - " + nome;
     }
 }
