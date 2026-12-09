@@ -117,7 +117,7 @@ public class Docente {
      * @post Il valore restituito non e' mai null ed e' in minuscolo.
      */
     public String getEmail() {
-        return null;
+        return email;
     }
 
     /**
@@ -126,7 +126,7 @@ public class Docente {
      * @post Il valore restituito non e' mai null ne' vuoto.
      */
     public String getNome() {
-        return null;
+        return nome;
     }
 
     /**
@@ -135,7 +135,7 @@ public class Docente {
      * @post Il valore restituito non e' mai null ne' vuoto.
      */
     public String getCognome() {
-        return null;
+        return cognome;
     }
 
     /**
