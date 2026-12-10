@@ -56,7 +56,12 @@ public class Prenotazione {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public static void validaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
-
+        if (inizio == null || fine == null) {
+            throw new IllegalArgumentException("Gli istanti di inizio e fine non possono essere nulli.");
+        }
+        if (!fine.isAfter(inizio)) {
+            throw new IllegalArgumentException("L'istante di fine deve essere successivo all'istante di inizio.");
+        }
     }
 
     /**
@@ -89,15 +94,48 @@ public class Prenotazione {
                         String denominazione,
                         LocalDateTime inizio,
                         LocalDateTime fine) {
-        this.idOccorrenza = null;
-        this.idSerie = null;
-        this.dataTermineRicorrenza = null;
-        this.aula = null;
-        this.docente = null;
-        this.tipoAttivita = null;
-        this.denominazione = null;
-        this.inizio = null;
-        this.fine = null;
+       if (idOccorrenza == null || idOccorrenza.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'identificativo dell'occorrenza non può essere nullo o vuoto.");
+        }
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula della prenotazione non può essere nulla.");
+        }
+        if (docente == null) {
+            throw new IllegalArgumentException("Il docente della prenotazione non può essere nullo.");
+        }
+        if (tipoAttivita == null) {
+            throw new IllegalArgumentException("Il tipo di attività non può essere nullo.");
+        }
+        if (denominazione == null || denominazione.trim().isEmpty()) {
+            throw new IllegalArgumentException("La denominazione dell'attività non può essere nulla o vuota.");
+        }
+        validaIntervallo(inizio, fine);
+
+        String serieNorm = (idSerie == null) ? null : idSerie.trim();
+        if (serieNorm != null && serieNorm.isEmpty()) {
+            throw new IllegalArgumentException("L'identificativo della serie non può essere una stringa vuota.");
+        }
+
+        if ((serieNorm == null && dataTermineRicorrenza != null)
+                || (serieNorm != null && dataTermineRicorrenza == null)) {
+            throw new IllegalArgumentException(
+                    "idSerie e dataTermineRicorrenza devono essere entrambi nulli (singola) o entrambi valorizzati (serie).");
+        }
+
+        if (dataTermineRicorrenza != null && inizio.toLocalDate().isAfter(dataTermineRicorrenza)) {
+            throw new IllegalArgumentException(
+                    "La data di inizio dell'occorrenza non può essere successiva alla data di termine della ricorrenza.");
+        }
+
+        this.idOccorrenza = idOccorrenza.trim();
+        this.idSerie = serieNorm;
+        this.dataTermineRicorrenza = dataTermineRicorrenza;
+        this.aula = aula;
+        this.docente = docente;
+        this.tipoAttivita = tipoAttivita;
+        this.denominazione = denominazione.trim();
+        this.inizio = inizio;
+        this.fine = fine;
     }
 
     /**
@@ -116,7 +154,8 @@ public class Prenotazione {
      * @see validaIntervallo(LocalDateTime, LocalDateTime)
      */
     public boolean siSovrapponeA(LocalDateTime altroInizio, LocalDateTime altraFine) {
-        return false;
+        validaIntervallo(altroInizio, altraFine);
+        return this.inizio.isBefore(altraFine) && altroInizio.isBefore(this.fine);
     }
 
     /**
@@ -133,7 +172,10 @@ public class Prenotazione {
      * @see siSovrapponeA(LocalDateTime, LocalDateTime)
      */
     public boolean siSovrapponeA(Prenotazione altra) {
-        return false;
+        if (altra == null) {
+            throw new IllegalArgumentException("La prenotazione da confrontare non può essere nulla.");
+        }
+        return siSovrapponeA(altra.inizio, altra.fine);
     }
 
     /**
@@ -141,7 +183,7 @@ public class Prenotazione {
      * @return true se idSerie != null, false se prenotazione singola.
      */
     public boolean appartieneASerie() {
-        return false;
+          return idSerie != null;
     }
 
     /**
@@ -149,7 +191,7 @@ public class Prenotazione {
      * @return ID dell'occorrenza.
      */
     public String getIdOccorrenza() {
-        return null;
+     return idOccorrenza;
     }
 
     /**
@@ -157,7 +199,7 @@ public class Prenotazione {
      * @return UUID della serie, oppure null se prenotazione singola.
      */
     public String getIdSerie() {
-        return null;
+        return idSerie;
     }
 
     /**
@@ -165,7 +207,7 @@ public class Prenotazione {
      * @return Data di termine, oppure null se prenotazione singola.
      */
     public LocalDate getDataTermineRicorrenza() {
-        return null;
+        return dataTermineRicorrenza;
     }
 
     /**
@@ -173,7 +215,7 @@ public class Prenotazione {
      * @return Istanza di Aula associata.
      */
     public Aula getAula() {
-        return null;
+        return aula;
     }
 
     /**
@@ -181,7 +223,7 @@ public class Prenotazione {
      * @return Istanza di Docente associato.
      */
     public Docente getDocente() {
-        return null;
+        return docente;
     }
 
     /**
@@ -189,7 +231,7 @@ public class Prenotazione {
      * @return Costante di TipoAttivita.
      */
     public TipoAttivita getTipoAttivita() {
-        return null;
+        return tipoAttivita;
     }
 
     /**
@@ -197,7 +239,7 @@ public class Prenotazione {
      * @return Denominazione dell'attivita'.
      */
     public String getDenominazione() {
-        return null;
+        return denominazione;
     }
 
     /**
@@ -205,7 +247,7 @@ public class Prenotazione {
      * @return Timestamp di inizio.
      */
     public LocalDateTime getInizio() {
-        return null;
+        return inizio;
     }
 
     /**
@@ -213,7 +255,7 @@ public class Prenotazione {
      * @return Timestamp di fine.
      */
     public LocalDateTime getFine() {
-        return null;
+        return fine;
     }
 
     /**
@@ -224,7 +266,10 @@ public class Prenotazione {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+           if (this == o) return true;
+        if (!(o instanceof Prenotazione)) return false;
+        Prenotazione that = (Prenotazione) o;
+        return Objects.equals(idOccorrenza, that.idOccorrenza);
     }
 
     /**
@@ -234,6 +279,6 @@ public class Prenotazione {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(idOccorrenza);
     }
 }
