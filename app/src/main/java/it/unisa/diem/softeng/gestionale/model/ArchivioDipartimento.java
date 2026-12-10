@@ -12,10 +12,12 @@
  */
 package it.unisa.diem.softeng.gestionale.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 /**
  * @brief Aggregato radice che custodisce e protegge le collezioni di aule, docenti e prenotazioni.
  * @invariant aule != null && docenti != null && prenotazioni != null
@@ -38,10 +40,10 @@ public class ArchivioDipartimento {
      * @post Le collezioni interne sono inizializzate vuote e this.solaLettura == solaLettura.
      */
     private ArchivioDipartimento(boolean solaLettura){
-        this.aule = null;
-        this.docenti = null;
-        this.prenotazioni = null;
-        this.solaLettura = false;
+        this.aule = new HashMap<>();
+        this.docenti = new HashMap<>();
+        this.prenotazioni = new ArrayList<>();
+        this.solaLettura = solaLettura;
     }
 
     /**
@@ -49,10 +51,7 @@ public class ArchivioDipartimento {
      * @post Viene creata un'istanza scrivibile con collezioni interne vuote.
      */
     public ArchivioDipartimento() {
-        this.aule = null;
-        this.docenti = null;
-        this.prenotazioni = null;
-        this.solaLettura = false;
+        this(false);
     }
 
     /**
@@ -61,7 +60,7 @@ public class ArchivioDipartimento {
      * @post L'archivio restituito e' vuoto e rifiutera' qualsiasi operazione di scrittura.
      */
     public static ArchivioDipartimento vuotoSolaLettura() {
-        return null;
+      return new ArchivioDipartimento(true);
     }
 
     /**
@@ -70,7 +69,7 @@ public class ArchivioDipartimento {
      * @post Qualsiasi tentativo di modifica sulla mappa restituita solleva UnsupportedOperationException.
      */
     public Map<String, Aula> getAuleMap() {
-        return null;
+        return Collections.unmodifiableMap(aule);
     }
 
     /**
@@ -79,7 +78,7 @@ public class ArchivioDipartimento {
      * @post Qualsiasi tentativo di modifica sulla mappa restituita solleva UnsupportedOperationException.
      */
     public Map<String, Docente> getDocentiMap() {
-        return null;
+       return Collections.unmodifiableMap(docenti);
     }
 
     /**
@@ -88,7 +87,7 @@ public class ArchivioDipartimento {
      * @post La lista restituita e' una copia difensiva non modificabile.
      */
     public List<Aula> getTutteLeAule() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(aule.values()));
     }
 
     /**
@@ -97,7 +96,7 @@ public class ArchivioDipartimento {
      * @post La lista restituita e' una copia difensiva non modificabile.
      */
     public List<Docente> getTuttiIDocenti() {
-        return null;
+       return Collections.unmodifiableList(new ArrayList<>(docenti.values()));
     }
 
     /**
@@ -106,7 +105,7 @@ public class ArchivioDipartimento {
      * @post La lista restituita e' una copia difensiva non modificabile.
      */
     public List<Prenotazione> getTutteLePrenotazioni() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(prenotazioni));
     }
 
     /**
@@ -116,7 +115,10 @@ public class ArchivioDipartimento {
      * @see Aula::normalizzaCodice(String)
      */
     public Optional<Aula> trovaAula(String codice) {
-        return null;
+        if (codice == null || codice.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(aule.get(codice.trim()));
     }
 
     /**
@@ -126,7 +128,14 @@ public class ArchivioDipartimento {
      * @see Docente::normalizzaEmail(String)
      */
     public Optional<Docente> trovaDocente(String email) {
-        return null;
+            if (email == null || email.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        try {
+            return Optional.ofNullable(docenti.get(Docente.normalizzaEmail(email)));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     /**
@@ -136,7 +145,7 @@ public class ArchivioDipartimento {
      * @see trovaAula(String)
      */
     public boolean esisteAula(String codice) {
-        return false;
+        return trovaAula(codice).isPresent();
     }
 
     /**
@@ -146,7 +155,7 @@ public class ArchivioDipartimento {
      * @see trovaDocente(String)
      */
     public boolean esisteDocente(String email) {
-        return false;
+        return trovaDocente(email).isPresent()
     }
 
     /**
@@ -155,6 +164,15 @@ public class ArchivioDipartimento {
      * @return true se almeno una prenotazione riguarda l'aula, false altrimenti.
      */
     public boolean haPrenotazioniPerAula(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            return false;
+        }
+        String norm = codice.trim();
+        for (Prenotazione p : prenotazioni) {
+            if (p.getAula().getCodice().equals(norm)) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -164,6 +182,20 @@ public class ArchivioDipartimento {
      * @return true se almeno una prenotazione e' assegnata al docente, false altrimenti.
      */
     public boolean haPrenotazioniPerDocente(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        final String norm;
+        try {
+            norm = Docente.normalizzaEmail(email);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+        for (Prenotazione p : prenotazioni) {
+            if (p.getDocente().getEmail().equals(norm)) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -172,7 +204,7 @@ public class ArchivioDipartimento {
      * @return true se sola lettura, false se operativo.
      */
     public boolean isSolaLettura() {
-        return false;
+        return solaLettura;
     }
 
     /**
@@ -187,7 +219,14 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void aggiungiAula(Aula aula) {
-
+            verificaModificabile();
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula da aggiungere non può essere nulla.");
+        }
+        if (aule.containsKey(aula.getCodice())) {
+            throw new IllegalArgumentException("Esiste già un'aula con codice: " + aula.getCodice());
+        }
+        aule.put(aula.getCodice(), aula);
     }
 
     /**
@@ -210,7 +249,26 @@ public class ArchivioDipartimento {
      * @see Aula
      */
     public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) {
-
+        verificaModificabile();
+        String norm = Aula.normalizzaCodice(codice);
+        Aula esistente = aule.get(norm);
+            if (esistente == null) {
+                throw new IllegalArgumentException("Nessuna aula trovata con codice: " + norm);
+            }
+        String nomePrecedente = esistente.getNome();
+        String edificioPrecedente = esistente.getEdificio();
+            int pianoPrecedente = esistente.getPiano();
+        try {
+            esistente.setNome(nuovoNome);
+            esistente.setEdificio(nuovoEdificio);
+            esistente.setPiano(nuovoPiano);
+            esistente.setCapienza(nuovaCapienza);
+        } catch (RuntimeException e) {
+            esistente.setNome(nomePrecedente);
+            esistente.setEdificio(edificioPrecedente);
+            esistente.setPiano(pianoPrecedente);
+            throw e;
+        }
     }
 
     /**
@@ -225,7 +283,12 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void rimuoviAula(String codice) {
-
+        verificaModificabile();
+        String norm = Aula.normalizzaCodice(codice);
+            
+        if (aule.remove(norm) == null) {
+            throw new IllegalArgumentException("Nessuna aula trovata con codice: " + norm);
+        }    
     }
 
     /**
@@ -240,7 +303,14 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void aggiungiDocente(Docente docente) {
-
+        verificaModificabile();
+            if (docente == null) {
+                throw new IllegalArgumentException("Il docente da aggiungere non può essere nullo.");
+            }
+            if (docenti.containsKey(docente.getEmail())) {
+                throw new IllegalArgumentException("Esiste già un docente con e-mail: " + docente.getEmail());
+            }
+            docenti.put(docente.getEmail(), docente);
     }
 
     /**
@@ -261,7 +331,22 @@ public class ArchivioDipartimento {
      * @see Docente
      */
     public void modificaDocente(String email, String nome, String cognome) {
-
+        verificaModificabile();
+        String norm = Docente.normalizzaEmail(email);
+        Docente esistente = docenti.get(norm);
+            
+        if (esistente == null) {
+            throw new IllegalArgumentException("Nessun docente trovato con e-mail: " + norm);
+        }
+        String nomePrecedente = esistente.getNome();
+            
+        try {
+            esistente.setNome(nuovoNome);
+            esistente.setCognome(nuovoCognome);
+        } catch (RuntimeException e) {
+            esistente.setNome(nomePrecedente);
+            throw e;
+        }
     }
 
     /**
@@ -276,7 +361,12 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void rimuoviDocente(String email) {
-
+        verificaModificabile();
+        String norm = Docente.normalizzaEmail(email);
+            
+        if (docenti.remove(norm) == null) {
+           throw new IllegalArgumentException("Nessun docente trovato con e-mail: " + norm);
+        }
     }
 
     /**
@@ -291,7 +381,25 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void aggiungiPrenotazioni(List<Prenotazione> nuovePrenotazioni) {
-
+           verificaModificabile();
+           if (nuovePrenotazioni == null) {
+               throw new IllegalArgumentException("La lista di prenotazioni da aggiungere non può essere nulla.");
+            }
+            
+            for (Prenotazione p : nuovePrenotazioni) {
+                if (p == null) {
+                    throw new IllegalArgumentException("La lista contiene una prenotazione nulla.");
+                }
+                if (!aule.containsKey(p.getAula().getCodice()) || !docenti.containsKey(p.getDocente().getEmail())) {
+                    throw new IllegalArgumentException("La prenotazione fa riferimento ad aula o docente non presente in archivio.");
+                }
+            }
+            for (Prenotazione p : nuovePrenotazioni) {
+                if (prenotazioni.contains(p)) {
+                    throw new IllegalArgumentException("Prenotazione duplicata con idOccorrenza: " + p.getIdOccorrenza());
+                }
+                prenotazioni.add(p);
+            }
     }
 
     /**
@@ -306,7 +414,16 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      */
     public void rimuoviPrenotazioni(List<Prenotazione> daRimuovere) {
-
+        verificaModificabile();
+        if (daRimuovere == null) {
+            throw new IllegalArgumentException("La lista di prenotazioni da rimuovere non può essere nulla.");
+        }
+        for (Prenotazione p : daRimuovere) {
+            if (p == null) {
+                throw new IllegalArgumentException("La lista contiene una prenotazione nulla.");
+            }
+        }
+        prenotazioni.removeAll(daRimuovere);
     }
 
     /**
@@ -322,7 +439,32 @@ public class ArchivioDipartimento {
      * @see ripristinaDa(ArchivioDipartimento)
      */
     public ArchivioDipartimento creaCopiaDiSicurezza() {
-        return null;
+        ArchivioDipartimento copia = new ArchivioDipartimento(this.solaLettura);
+        for (Aula a : this.aule.values()) {
+            Aula aCopia = new Aula(a);
+            copia.aule.put(aCopia.getCodice(), aCopia);
+        }
+        for (Docente d : this.docenti.values()) {
+            Docente dCopia = new Docente(d);
+            copia.docenti.put(dCopia.getEmail(), dCopia);
+        }
+        for (Prenotazione p : this.prenotazioni) {
+            Aula aCopia = copia.aule.get(p.getAula().getCodice());
+            Docente dCopia = copia.docenti.get(p.getDocente().getEmail());
+            Prenotazione pCopia = new Prenotazione(
+                    p.getIdOccorrenza(),
+                    p.getIdSerie(),
+                    p.getDataTermineRicorrenza(),
+                    aCopia,
+                    dCopia,
+                    p.getTipoAttivita(),
+                    p.getDenominazione(),
+                    p.getInizio(),
+                    p.getFine()
+            );
+            copia.prenotazioni.add(pCopia);
+        }
+        return copia;
     }
 
     /**
@@ -338,6 +480,17 @@ public class ArchivioDipartimento {
      * @see creaCopiaDiSicurezza()
      */
     public void ripristinaDa(ArchivioDipartimento backup) {
-
+        verificaModificabile();
+        if (backup == null) {
+            throw new IllegalArgumentException("Lo snapshot di backup non può essere nullo.");
+        }
+        
+        ArchivioDipartimento copiaSicura = backup.creaCopiaDiSicurezza();
+        this.aule.clear();
+        this.aule.putAll(copiaSicura.aule);
+        this.docenti.clear();
+        this.docenti.putAll(copiaSicura.docenti);
+        this.prenotazioni.clear();
+        this.prenotazioni.addAll(copiaSicura.prenotazioni);
     }
 }
