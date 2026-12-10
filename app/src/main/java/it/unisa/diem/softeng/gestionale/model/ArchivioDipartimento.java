@@ -155,7 +155,7 @@ public class ArchivioDipartimento {
      * @see trovaDocente(String)
      */
     public boolean esisteDocente(String email) {
-        return trovaDocente(email).isPresent()
+        return trovaDocente(email).isPresent();
     }
 
     /**
@@ -197,6 +197,12 @@ public class ArchivioDipartimento {
             }
         }
         return false;
+    }
+    
+    private void verificaModificabile() {
+        if (solaLettura) {
+            throw new IllegalStateException("L'archivio è in modalità sola lettura: operazione di scrittura non consentita.");
+        }
     }
 
     /**
@@ -248,7 +254,7 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      * @see Aula
      */
-    public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) {
+    public void modificaAula(String codice, String nuovoNome, String nuovoEdificio, int nuovoPiano, int nuovaCapienza) {
         verificaModificabile();
         String norm = Aula.normalizzaCodice(codice);
         Aula esistente = aule.get(norm);
@@ -330,7 +336,7 @@ public class ArchivioDipartimento {
      * non e' necessario dichiarare l'eccezione nella firma poiche' e' non controllata.
      * @see Docente
      */
-    public void modificaDocente(String email, String nome, String cognome) {
+    public void modificaDocente(String email, String nuovoNome, String nuovoCognome) {
         verificaModificabile();
         String norm = Docente.normalizzaEmail(email);
         Docente esistente = docenti.get(norm);

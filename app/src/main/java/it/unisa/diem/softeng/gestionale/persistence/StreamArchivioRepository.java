@@ -14,10 +14,12 @@
  */
 package it.unisa.diem.softeng.gestionale.persistence;
 
-
-import java.io.File;
-import java.util.List;
-import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
+import it.unisa.diem.softeng.gestionale.model.*;
+import java.io.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.*;
+import java.time.format.*;
 
 /**
  * @brief Repository su file testuale UTF-8 basato esclusivamente su java.io.
@@ -62,6 +64,12 @@ public class StreamArchivioRepository implements ArchivioRepository {
 
     /** Nome file predefinito nella directory di lavoro user.dir. */
     private static final String NOME_FILE_DEFAULT = "archivio_dipartimento.txt";
+    
+    /** Formattatore data per dataTermineRicorrenza (yyyy-MM-dd). */
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ISO_LOCAL_DATE;
+
+    /** Formattatore data-ora per inizio e fine (yyyy-MM-dd'T'HH:mm). */
+    private static final DateTimeFormatter FORMATO_DATA_ORA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
     /** Percorso del file principale dell'archivio fornito da MainApp. */
     private final File percorsoFile;
@@ -99,7 +107,11 @@ public class StreamArchivioRepository implements ArchivioRepository {
      * @see StreamArchivioRepository()
      */
     public StreamArchivioRepository(File percorsoFile) {
-        // TODO: verificare percorsoFile != null e inizializzare campi
+        if (percorsoFile == null) {
+            throw new IllegalArgumentException("Il percorso del file di archivio non può essere nullo.");
+        }
+        this.percorsoFile = percorsoFile;
+        this.solaLettura = false;
     }
 
     /**
@@ -132,6 +144,40 @@ public class StreamArchivioRepository implements ArchivioRepository {
     @Override
     public ArchivioDipartimento carica() throws ArchivioException {
         // TODO: implementare i 4 casi della logica di caricamento (FI21.1, FI21.3)
+        if (percorsoFile.isDirectory()) {
+            this.solaLettura = true;
+            throw new ArchivioException("Il percorso dell'archivio punta a una directory: " + percorsoFile.getPath());
+        }
+
+        if (percorsoFile.exists()) {
+            try {
+                ArchivioDipartimento caricato = leggiEValida(percorsoFile);
+                this.solaLettura = false;
+                return caricato;
+            } catch (ArchivioException e) {
+                this.solaLettura = true;
+                throw e;
+            }
+        }
+
+        File fileBackup = getFileBackup();
+        if (fileBackup.exists()) {
+            if (fileBackup.isDirectory()) {
+                this.solaLettura = true;
+                throw new ArchivioException("Il file di backup punta a una directory: " + fileBackup.getPath());
+            }
+            try {
+                ArchivioDipartimento recuperato = leggiEValida(fileBackup);
+                this.solaLettura = false;
+                return recuperato;
+            } catch (ArchivioException e) {
+                this.solaLettura = true;
+                throw new ArchivioException("Backup di recupero non valido o corrotto: " + e.getMessage(), e);
+            }
+        }
+
+        this.solaLettura = false;
+        return new ArchivioDipartimento();
     }
 
     /**
@@ -171,6 +217,68 @@ public class StreamArchivioRepository implements ArchivioRepository {
     @Override
     public void salva(ArchivioDipartimento archivio) throws ArchivioException {
         // TODO: implementare salvataggio su .tmp, rilettura di verifica, rotazione .bak e pubblicazione (FI21.4)
+        if (this.solaLettura) {
+            throw new ArchivioException("Impossibile salvare: repository in modalità sola lettura.");
+        }
+        if (archivio == null) {
+            throw new ArchivioException("Impossibile salvare: l'archivio non può essere nullo.");
+        }
+        if (percorsoFile.isDirectory()) {
+            throw new ArchivioException("Impossibile salvare: percorsoFile è una directory (" + percorsoFile.getPath() + ").");
+        }
+
+        File directoryPadre = percorsoFile.getParentFile();
+        if (directoryPadre != null && !directoryPadre.exists()) {
+            if (!directoryPadre.mkdirs()) {
+                throw new ArchivioException("Impossibile creare la directory di destinazione: " + directoryPadre.getPath());
+            }
+        }
+
+        File fileTmp = getFileTemporaneo();
+        File fileBak = getFileBackup();
+
+        if (fileTmp.exists() && !fileTmp.delete()) {
+            throw new ArchivioException("Impossibile eliminare il file temporaneo residuo: " + fileTmp.getPath());
+        }
+
+        scriviSuFile(fileTmp, archivio);
+
+        try {
+            leggiEValida(fileTmp);
+        } catch (ArchivioException e) {
+            eliminaSilenziosamente(fileTmp);
+            throw new ArchivioException("Verifica di integrità del file temporaneo fallita: " + e.getMessage(), e);
+        }
+
+        boolean principaleEsisteva = percorsoFile.exists();
+        boolean spostatoInBak = false;
+
+        if (principaleEsisteva) {
+            if (fileBak.exists() && !fileBak.delete()) {
+                eliminaSilenziosamente(fileTmp);
+                throw new ArchivioException("Impossibile rimuovere il file di backup obsoleto: " + fileBak.getPath());
+            }
+            if (!percorsoFile.renameTo(fileBak)) {
+                eliminaSilenziosamente(fileTmp);
+                throw new ArchivioException("Impossibile spostare il file principale in backup (.bak).");
+            }
+            spostatoInBak = true;
+        }
+
+        if (!fileTmp.renameTo(percorsoFile)) {
+            eliminaSilenziosamente(fileTmp);
+            if (spostatoInBak && fileBak.exists() && !percorsoFile.exists()) {
+                if (!fileBak.renameTo(percorsoFile)) {
+                    throw new ArchivioException(
+                            "Pubblicazione fallita e ripristino da .bak non riuscito; backup preservato in: " + fileBak.getPath());
+                }
+            }
+            throw new ArchivioException("Impossibile pubblicare il file temporaneo nel percorso principale.");
+        }
+
+        if (spostatoInBak && fileBak.exists()) {
+            eliminaSilenziosamente(fileBak);
+        }
     }
 
     /**
@@ -226,7 +334,39 @@ public class StreamArchivioRepository implements ArchivioRepository {
      */
     private ArchivioDipartimento leggiEValida(File sorgente) throws ArchivioException {
         // TODO: leggere con BufferedReader(InputStreamReader(FileInputStream, "UTF-8")) e validare
-        throw new UnsupportedOperationException("Da implementare");
+        if (sorgente == null || !sorgente.isFile() || !sorgente.canRead()) {
+            throw new ArchivioException("File sorgente non leggibile o inesistente: "
+                    + (sorgente == null ? "null" : sorgente.getPath()));
+        }
+
+        ArchivioDipartimento archivioLetto = new ArchivioDipartimento();
+        Map<String, LocalDate> terminiSerie = new HashMap<>();
+
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(new FileInputStream(sorgente), CODIFICA_UTF8))) {
+
+            String primaRiga = reader.readLine();
+            if (primaRiga == null) {
+                throw new ArchivioException("File archivio vuoto: manca l'intestazione " + INTESTAZIONE + ".");
+            }
+            if (!INTESTAZIONE.equals(primaRiga)) {
+                throw new ArchivioException("Intestazione non valida alla riga 1: atteso '"
+                        + INTESTAZIONE + "', trovato '" + primaRiga + "'.");
+            }
+
+            String riga;
+            int numeroRiga = 1;
+            while ((riga = reader.readLine()) != null) {
+                numeroRiga++;
+                if (riga.trim().isEmpty()) {
+                    throw new ArchivioException("Riga vuota non consentita alla riga " + numeroRiga + ".");
+                }
+                validaEInserisciRecord(riga, numeroRiga, archivioLetto, terminiSerie);
+            }
+            return archivioLetto;
+        } catch (IOException e) {
+            throw new ArchivioException("Errore di I/O durante la lettura del file '" + sorgente.getPath() + "'.", e);
+        }
     }
 
     /**
@@ -255,7 +395,172 @@ public class StreamArchivioRepository implements ArchivioRepository {
     private void validaEInserisciRecord(String riga, int numeroRiga, ArchivioDipartimento archivioDestinazione)
             throws ArchivioException {
         // TODO: gestire record AULA, DOCENTE, PRENOTAZIONE e controlli trasversali
-        throw new UnsupportedOperationException("Da implementare");
+        validaEInserisciRecord(riga, numeroRiga, archivioDestinazione, new HashMap<>());
+    }
+
+    private void validaEInserisciRecord(String riga,
+                                         int numeroRiga,
+                                         ArchivioDipartimento archivioDestinazione,
+                                         Map<String, LocalDate> terminiSerie) throws ArchivioException {
+        List<String> campi = decodificaRiga(riga, numeroRiga);
+        String tipoRecord = campi.get(0);
+
+        if ("AULA".equals(tipoRecord)) {
+            if (campi.size() != 6) {
+                throw new ArchivioException("Record AULA malformato alla riga " + numeroRiga
+                        + ": attesi 6 campi, trovati " + campi.size() + ".");
+            }
+            final int piano;
+            final int capienza;
+            try {
+                piano = Integer.parseInt(campi.get(4));
+                capienza = Integer.parseInt(campi.get(5));
+            } catch (NumberFormatException e) {
+                throw new ArchivioException("Valori numerici non validi per AULA alla riga " + numeroRiga + ".", e);
+            }
+            try {
+                Aula aula = new Aula(campi.get(1), campi.get(2), campi.get(3), piano, capienza);
+                if (archivioDestinazione.esisteAula(aula.getCodice())) {
+                    throw new ArchivioException("Codice aula duplicato '" + aula.getCodice()
+                            + "' alla riga " + numeroRiga + ".");
+                }
+                archivioDestinazione.aggiungiAula(aula);
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Record AULA non valido alla riga " + numeroRiga + ": " + e.getMessage(), e);
+            }
+        } else if ("DOCENTE".equals(tipoRecord)) {
+            if (campi.size() != 4) {
+                throw new ArchivioException("Record DOCENTE malformato alla riga " + numeroRiga
+                        + ": attesi 4 campi, trovati " + campi.size() + ".");
+            }
+            try {
+                Docente docente = new Docente(campi.get(1), campi.get(2), campi.get(3));
+                if (archivioDestinazione.esisteDocente(docente.getEmail())) {
+                    throw new ArchivioException("Email docente duplicata '" + docente.getEmail()
+                            + "' alla riga " + numeroRiga + ".");
+                }
+                archivioDestinazione.aggiungiDocente(docente);
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Record DOCENTE non valido alla riga " + numeroRiga + ": " + e.getMessage(), e);
+            }
+        } else if ("PRENOTAZIONE".equals(tipoRecord)) {
+            if (campi.size() != 10) {
+                throw new ArchivioException("Record PRENOTAZIONE malformato alla riga " + numeroRiga
+                        + ": attesi 10 campi, trovati " + campi.size() + ".");
+            }
+            String idOccorrenza = campi.get(1);
+            String idSerieRaw = campi.get(2);
+            String dataTermineRaw = campi.get(3);
+            String codiceAulaRaw = campi.get(4);
+            String emailDocenteRaw = campi.get(5);
+            String tipoRaw = campi.get(6);
+            String denominazione = campi.get(7);
+            String inizioRaw = campi.get(8);
+            String fineRaw = campi.get(9);
+
+            String idSerie = idSerieRaw.isEmpty() ? null : idSerieRaw;
+            final LocalDate dataTermine;
+            if (dataTermineRaw.isEmpty()) {
+                dataTermine = null;
+            } else {
+                try {
+                    dataTermine = LocalDate.parse(dataTermineRaw, FORMATO_DATA);
+                } catch (DateTimeParseException e) {
+                    throw new ArchivioException("Data termine non valida alla riga " + numeroRiga + ".", e);
+                }
+            }
+
+            final TipoAttivita tipoAttivita;
+            try {
+                tipoAttivita = TipoAttivita.valueOf(tipoRaw);
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Tipo attività non valido '" + tipoRaw
+                        + "' alla riga " + numeroRiga + ".", e);
+            }
+
+            final LocalDateTime inizio;
+            final LocalDateTime fine;
+            try {
+                inizio = LocalDateTime.parse(inizioRaw, FORMATO_DATA_ORA);
+                fine = LocalDateTime.parse(fineRaw, FORMATO_DATA_ORA);
+            } catch (DateTimeParseException e) {
+                throw new ArchivioException("Intervallo temporale non valido alla riga " + numeroRiga + ".", e);
+            }
+
+            Aula aulaRef;
+            try {
+                String codiceNorm = Aula.normalizzaCodice(codiceAulaRaw);
+                aulaRef = archivioDestinazione.trovaAula(codiceNorm)
+                        .orElseThrow(() -> new ArchivioException(
+                                "Riferimento ad aula inesistente '" + codiceNorm + "' alla riga " + numeroRiga + "."));
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Codice aula non valido alla riga " + numeroRiga + ": " + e.getMessage(), e);
+            }
+
+            Docente docenteRef;
+            try {
+                String emailNorm = Docente.normalizzaEmail(emailDocenteRaw);
+                docenteRef = archivioDestinazione.trovaDocente(emailNorm)
+                        .orElseThrow(() -> new ArchivioException(
+                                "Riferimento a docente inesistente '" + emailNorm + "' alla riga " + numeroRiga + "."));
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Email docente non valida alla riga " + numeroRiga + ": " + e.getMessage(), e);
+            }
+
+            final Prenotazione prenotazione;
+            try {
+                prenotazione = new Prenotazione(
+                        idOccorrenza,
+                        idSerie,
+                        dataTermine,
+                        aulaRef,
+                        docenteRef,
+                        tipoAttivita,
+                        denominazione,
+                        inizio,
+                        fine
+                );
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Record PRENOTAZIONE non valido alla riga " + numeroRiga
+                        + ": " + e.getMessage(), e);
+            }
+
+            for (Prenotazione esistente : archivioDestinazione.getTutteLePrenotazioni()) {
+                if (esistente.equals(prenotazione)) {
+                    throw new ArchivioException("ID occorrenza duplicato '" + prenotazione.getIdOccorrenza()
+                            + "' alla riga " + numeroRiga + ".");
+                }
+                boolean stessaAula = esistente.getAula().getCodice().equals(prenotazione.getAula().getCodice());
+                boolean stessoDocente = esistente.getDocente().getEmail().equals(prenotazione.getDocente().getEmail());
+                if ((stessaAula || stessoDocente) && esistente.siSovrapponeA(prenotazione)) {
+                    throw new ArchivioException("Conflitto di prenotazione rilevato alla riga " + numeroRiga
+                            + " per occorrenza '" + prenotazione.getIdOccorrenza() + "'.");
+                }
+            }
+
+            if (prenotazione.appartieneASerie()) {
+                String serieKey = prenotazione.getIdSerie();
+                LocalDate termineAtteso = terminiSerie.get(serieKey);
+                if (termineAtteso == null) {
+                    terminiSerie.put(serieKey, prenotazione.getDataTermineRicorrenza());
+                } else if (!termineAtteso.equals(prenotazione.getDataTermineRicorrenza())) {
+                    throw new ArchivioException("Data termine incoerente per la serie '" + serieKey
+                            + "' alla riga " + numeroRiga + ".");
+                }
+            }
+
+            try {
+                List<Prenotazione> singola = new ArrayList<>();
+                singola.add(prenotazione);
+                archivioDestinazione.aggiungiPrenotazioni(singola);
+            } catch (IllegalArgumentException e) {
+                throw new ArchivioException("Errore inserimento prenotazione alla riga " + numeroRiga
+                        + ": " + e.getMessage(), e);
+            }
+        } else {
+            throw new ArchivioException("Tipo di record sconosciuto '" + tipoRecord
+                    + "' alla riga " + numeroRiga + ".");
+        }
     }
 
     /**
@@ -280,7 +585,55 @@ public class StreamArchivioRepository implements ArchivioRepository {
      */
     private void scriviSuFile(File destinazione, ArchivioDipartimento archivio) throws ArchivioException {
         // TODO: scrivere intestazione e record AULA, DOCENTE, PRENOTAZIONE su stream UTF-8
-        throw new UnsupportedOperationException("Da implementare");
+        if (destinazione == null || archivio == null) {
+            throw new ArchivioException("Destinazione o archivio non validi per la scrittura.");
+        }
+
+        try (BufferedWriter writer = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(destinazione), CODIFICA_UTF8))) {
+
+            writer.write(INTESTAZIONE);
+            writer.newLine();
+
+            for (Aula aula : archivio.getTutteLeAule()) {
+                writer.write("AULA|"
+                        + escapeCampo(aula.getCodice()) + "|"
+                        + escapeCampo(aula.getNome()) + "|"
+                        + escapeCampo(aula.getEdificio()) + "|"
+                        + aula.getPiano() + "|"
+                        + aula.getCapienza());
+                writer.newLine();
+            }
+
+            for (Docente docente : archivio.getTuttiIDocenti()) {
+                writer.write("DOCENTE|"
+                        + escapeCampo(docente.getEmail()) + "|"
+                        + escapeCampo(docente.getNome()) + "|"
+                        + escapeCampo(docente.getCognome()));
+                writer.newLine();
+            }
+
+            for (Prenotazione p : archivio.getTutteLePrenotazioni()) {
+                String idSerieEsc = p.getIdSerie() == null ? "" : escapeCampo(p.getIdSerie());
+                String dataTermineEsc = p.getDataTermineRicorrenza() == null
+                        ? ""
+                        : escapeCampo(p.getDataTermineRicorrenza().format(FORMATO_DATA));
+                writer.write("PRENOTAZIONE|"
+                        + escapeCampo(p.getIdOccorrenza()) + "|"
+                        + idSerieEsc + "|"
+                        + dataTermineEsc + "|"
+                        + escapeCampo(p.getAula().getCodice()) + "|"
+                        + escapeCampo(p.getDocente().getEmail()) + "|"
+                        + escapeCampo(p.getTipoAttivita().name()) + "|"
+                        + escapeCampo(p.getDenominazione()) + "|"
+                        + escapeCampo(p.getInizio().format(FORMATO_DATA_ORA)) + "|"
+                        + escapeCampo(p.getFine().format(FORMATO_DATA_ORA)));
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new ArchivioException("Errore di I/O durante la scrittura del file '"
+                    + destinazione.getPath() + "'.", e);
+        }
     }
 
     /**
@@ -301,7 +654,31 @@ public class StreamArchivioRepository implements ArchivioRepository {
      */
     private String escapeCampo(String valore) {
         // TODO: eseguire escape di \, |, \n e \r
-        throw new UnsupportedOperationException("Da implementare");
+        if (valore == null) {
+            throw new IllegalArgumentException("Il campo da codificare non può essere nullo.");
+        }
+        StringBuilder sb = new StringBuilder(valore.length());
+        for (int i = 0; i < valore.length(); i++) {
+            char c = valore.charAt(i);
+            switch (c) {
+                case '\\':
+                    sb.append("\\\\");
+                    break;
+                case '|':
+                    sb.append("\\|");
+                    break;
+                case '\n':
+                    sb.append("\\n");
+                    break;
+                case '\r':
+                    sb.append("\\r");
+                    break;
+                default:
+                    sb.append(c);
+                    break;
+            }
+        }
+        return sb.toString();
     }
 
     /**
@@ -325,7 +702,53 @@ public class StreamArchivioRepository implements ArchivioRepository {
      */
     private List<String> decodificaRiga(String riga, int numeroRiga) throws ArchivioException {
         // TODO: implementare scansione carattere per carattere con gestione escape
-        throw new UnsupportedOperationException("Da implementare");
+        if (riga == null) {
+            throw new ArchivioException("Riga nulla alla riga " + numeroRiga + ".");
+        }
+
+        List<String> campi = new ArrayList<>();
+        StringBuilder campoCorrente = new StringBuilder();
+        boolean inEscape = false;
+
+        for (int i = 0; i < riga.length(); i++) {
+            char c = riga.charAt(i);
+            if (inEscape) {
+                switch (c) {
+                    case '\\':
+                        campoCorrente.append('\\');
+                        break;
+                    case '|':
+                        campoCorrente.append('|');
+                        break;
+                    case 'n':
+                        campoCorrente.append('\n');
+                        break;
+                    case 'r':
+                        campoCorrente.append('\r');
+                        break;
+                    default:
+                        throw new ArchivioException("Sequenza di escape non valida '\\" + c
+                                + "' alla riga " + numeroRiga + ".");
+                }
+                inEscape = false;
+            } else {
+                if (c == '\\') {
+                    inEscape = true;
+                } else if (c == '|') {
+                    campi.add(campoCorrente.toString());
+                    campoCorrente.setLength(0);
+                } else {
+                    campoCorrente.append(c);
+                }
+            }
+        }
+
+        if (inEscape) {
+            throw new ArchivioException("Sequenza di escape incompleta a fine riga " + numeroRiga + ".");
+        }
+
+        campi.add(campoCorrente.toString());
+        return campi;
     }
 
     /**
@@ -354,5 +777,12 @@ public class StreamArchivioRepository implements ArchivioRepository {
      */
     private File getFileTemporaneo() {
         return new File(percorsoFile.getPath() + SUFFISSO_TMP);
+    }
+    
+    private void eliminaSilenziosamente(File file) {
+        if (file != null && file.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
     }
 }
