@@ -6,10 +6,11 @@
 package it.unisa.diem.softeng.gestionale.service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.*;
 import it.unisa.diem.softeng.gestionale.model.Aula;
 import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.Prenotazione;
+import java.time.format.DateTimeFormatter;
 /**
  * @file PianificatoreSerieEConflitti.java
  *
@@ -29,6 +30,10 @@ import it.unisa.diem.softeng.gestionale.model.Prenotazione;
  * @see DominioException
  */
 public class PianificatoreSerieEConflitti {
+    private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    
+
+
 
     /**
      * @brief Costruisce un'istanza di PianificatoreSerieEConflitti.
@@ -53,6 +58,7 @@ public class PianificatoreSerieEConflitti {
      * @see Prenotazione::siSovrapponeA(LocalDateTime, LocalDateTime)
      */
     public boolean esisteSovrapposizione(Prenotazione p, LocalDateTime inizio, LocalDateTime fine) {
+        return p.siSovrapponeA(inizio, fine);
     }
 
     /**
@@ -76,6 +82,48 @@ public class PianificatoreSerieEConflitti {
      */
     public List<Prenotazione> generaOccorrenzeSettimanali(
             RichiestaPrenotazione richiesta, Aula aula, Docente docente) {
+        List<Prenotazione> risultato = new ArrayList<>();
+        if (!richiesta.isRicorrenteSettimanale()) {
+            Prenotazione singola = new Prenotazione(
+                    UUID.randomUUID().toString(),
+                    null,
+                    null,
+                    aula,
+                    docente,
+                    richiesta.getTipoAttivita(),
+                    richiesta.getDenominazione(),
+                    richiesta.getInizio(),
+                    richiesta.getFine()
+            );
+            risultato.add(singola);
+            return risultato;
+        }
+
+        String idSerie = UUID.randomUUID().toString();
+        LocalDate termine = richiesta.getDataTermineRicorrenza();
+        LocalDateTime correnteInizio = richiesta.getInizio();
+        LocalDateTime correnteFine = richiesta.getFine();
+
+        while (!correnteInizio.toLocalDate().isAfter(termine)) {
+            Prenotazione occorrenza = new Prenotazione(
+                    UUID.randomUUID().toString(),
+                    idSerie,
+                    termine,
+                    aula,
+                    docente,
+                    richiesta.getTipoAttivita(),
+                    richiesta.getDenominazione(),
+                    correnteInizio,
+                    correnteFine
+            );
+            risultato.add(occorrenza);
+            correnteInizio = correnteInizio.plusWeeks(1);
+            correnteFine = correnteFine.plusWeeks(1);
+        }
+
+        return risultato;
+
+
 
     }
 
@@ -95,6 +143,20 @@ public class PianificatoreSerieEConflitti {
      * @see DominioException
      */
     public void verificaConflittiInterni(List<Prenotazione> serie) throws DominioException {
+        for (int i = 0; i < serie.size(); i++) {
+            Prenotazione p1 = serie.get(i);
+            for (int j = i + 1; j < serie.size(); j++) {
+                Prenotazione p2 = serie.get(j);
+                if (esisteSovrapposizione(p1, p2.getInizio(), p2.getFine())) {
+                    throw new DominioException(
+                            "Conflitto interno alla serie ricorrente sull'aula " + p1.getAula().getCodice()
+                                    + " e docente " + p1.getDocente().getEmail()
+                                    + " tra [" + p1.getInizio().format(FMT) + " - " + p1.getFine().format(FMT) + "]"
+                                    + " e [" + p2.getInizio().format(FMT) + " - " + p2.getFine().format(FMT) + "].");
+                }
+            }
+        }
+
     }
 
     /**
@@ -114,6 +176,23 @@ public class PianificatoreSerieEConflitti {
      */
     public void verificaConflittiConArchivio(List<Prenotazione> nuove, List<Prenotazione> esistenti)
             throws DominioException {
+         for (Prenotazione nuova : nuove) {
+            for (Prenotazione esistente : esistenti) {
+                boolean stessaAula = esistente.getAula().equals(nuova.getAula());
+                boolean stessoDocente = esistente.getDocente().equals(nuova.getDocente());
+                if ((stessaAula || stessoDocente)
+                        && esisteSovrapposizione(esistente, nuova.getInizio(), nuova.getFine())) {
+                    String risorsa = stessaAula
+                            ? "Aula " + nuova.getAula().getCodice()
+                            : "Docente " + nuova.getDocente().getEmail();
+                    throw new DominioException(
+                            "Conflitto rilevato per " + risorsa
+                                    + " nell'intervallo [" + esistente.getInizio().format(FMT)
+                                    + " - " + esistente.getFine().format(FMT) + "].");
+                }
+            }
+        }
+
     }
 
     /**
@@ -128,6 +207,14 @@ public class PianificatoreSerieEConflitti {
      * @see PrenotazioniService::cancellaSerieDaIstanteConferma(String, LocalDateTime)
      */
     public List<Prenotazione> filtraDaIstanteInclusivo(List<Prenotazione> serie, LocalDateTime soglia) {
+        List<Prenotazione> filtrate = new ArrayList<>();
+        for (Prenotazione p : serie) {
+            if (!p.getInizio().isBefore(soglia)) {
+                filtrate.add(p);
+            }
+        }
+        return filtrate;
+
     }
 
     /**
@@ -144,5 +231,13 @@ public class PianificatoreSerieEConflitti {
      * @see PrenotazioniService::cancellaSerieDaData(String, LocalDate)
      */
     public List<Prenotazione> filtraDaDataInclusiva(List<Prenotazione> serie, LocalDate dataDa) {
+        List<Prenotazione> filtrate = new ArrayList<>();
+        for (Prenotazione p : serie) {
+            if (!p.getInizio().toLocalDate().isBefore(dataDa)) {
+                filtrate.add(p);
+            }
+        }
+        return filtrate;
+
     }
 }

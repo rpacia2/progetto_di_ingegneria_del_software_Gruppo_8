@@ -8,6 +8,7 @@ package it.unisa.diem.softeng.gestionale.service;
 import it.unisa.diem.softeng.gestionale.model.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 /**
  * @file RichiestaPrenotazione.java
@@ -104,7 +105,7 @@ public final class RichiestaPrenotazione {
      * @see TipoAttivita
      */
     public TipoAttivita getTipoAttivita() {
-        return tipoAttività;
+        return tipoAttivita;
     }
 
     /**
@@ -143,7 +144,7 @@ public final class RichiestaPrenotazione {
      * @see getDataTermineRicorrenza()
      */
     public boolean isRicorrenteSettimanale() {
-        return ricorrenzaSettimanale;
+        return ricorrenteSettimanale;
     }
 
     /**

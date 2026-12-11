@@ -42,6 +42,6 @@ public class SalvataggioException extends DominioException {
      * @see PrenotazioniService
      */
     public SalvataggioException(String message, ArchivioException cause){
-        
+        super(message, cause);
     }
 }
