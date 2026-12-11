@@ -4,6 +4,10 @@
  * and open the template in the editor.
  */
 package it.unisa.diem.softeng.gestionale.service;
+
+import it.unisa.diem.softeng.gestionale.model.Aula;
+import it.unisa.diem.softeng.gestionale.model.Docente;
+import it.unisa.diem.softeng.gestionale.model.Prenotazione;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -29,7 +33,7 @@ import java.time.LocalTime;
  * @see Prenotazione
  */
 public class ValidazioneService {
-
+    
     /**
      * @brief Costruisce un'istanza stateless di ValidazioneService.
      *
@@ -54,6 +58,11 @@ public class ValidazioneService {
      * @see validaDatiDocente(String, String, String)
      */
     public String validaENormalizzaTesto(String valore, String nomeCampo) throws ValidazioneException {
+        if (valore == null || valore.trim().isEmpty()) {
+            throw new ValidazioneException("Il campo '" + nomeCampo + "' è obbligatorio e non può essere vuoto.");
+        }
+        return valore.trim();
+
     }
 
     /**
@@ -71,7 +80,13 @@ public class ValidazioneService {
      * @see validaDatiAula(String, String, String, int, int)
      */
     public String validaENormalizzaCodiceAula(String codice) throws ValidazioneException {
+       try {
+            return Aula.normalizzaCodice(codice);
+        } catch (IllegalArgumentException e) {
+            throw new ValidazioneException(e.getMessage(), e);
+        }
     }
+
 
     /**
      * @brief Valida e normalizza un indirizzo e-mail delegando a Docente::normalizzaEmail(String).
@@ -88,6 +103,12 @@ public class ValidazioneService {
      * @see validaDatiDocente(String, String, String)
      */
     public String validaENormalizzaEmail(String email) throws ValidazioneException {
+        
+        try {
+            return Docente.normalizzaEmail(email);
+        } catch (IllegalArgumentException e) {
+            throw new ValidazioneException(e.getMessage(), e);
+        }
     }
 
     /**
@@ -109,6 +130,11 @@ public class ValidazioneService {
      * @see AuleService::inserisciAula(String, String, String, int, int)
      */
     public void validaDatiAula(String codice, String nome, String edificio, int piano, int capienza){
+        try {
+            new Aula(codice, nome, edificio, piano, capienza);
+        } catch (IllegalArgumentException e) {
+            throw new ValidazioneException(e.getMessage(), e);
+        }
     }
 
     /**
@@ -128,6 +154,12 @@ public class ValidazioneService {
      */
     public void validaDatiDocente(String email, String nome, String cognome)
             throws ValidazioneException {
+        try {
+            new Docente(email, nome, cognome);
+        } catch (IllegalArgumentException e) {
+            throw new ValidazioneException(e.getMessage(), e);
+        }
+
     }
 
     /**
@@ -142,6 +174,10 @@ public class ValidazioneService {
      * @see AuleService::cercaAule(String, String, Integer, boolean)
      */
     public void validaCapienzaMinima(Integer valore) throws ValidazioneException {
+        if (valore != null && valore < 0) {
+            throw new ValidazioneException("La capienza minima non può essere negativa.");
+        }
+
     }
 
     /**
@@ -157,6 +193,11 @@ public class ValidazioneService {
      * @see Prenotazione::validaIntervallo(LocalDateTime, LocalDateTime)
      */
     public void validaIntervallo(LocalDateTime inizio, LocalDateTime fine) throws ValidazioneException {
+        try {
+            Prenotazione.validaIntervallo(inizio, fine);
+        } catch (IllegalArgumentException e) {
+            throw new ValidazioneException(e.getMessage(), e);
+        }
 
     }
 
@@ -176,6 +217,17 @@ public class ValidazioneService {
      */
     public void validaFasciaOraria(LocalDate data, LocalTime oraInizio, LocalTime oraFine)
             throws ValidazioneException {
+        if (data == null) {
+            throw new ValidazioneException("La data della fascia oraria è obbligatoria.");
+        }
+        if (oraInizio == null || oraFine == null) {
+            throw new ValidazioneException("Gli orari di inizio e fine sono obbligatori.");
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new ValidazioneException("L'ora di fine deve essere successiva all'ora di inizio.");
+        }
+
+        
     }
 
     /**
@@ -194,5 +246,38 @@ public class ValidazioneService {
      * @see PrenotazioniService::inserisciPrenotazione(RichiestaPrenotazione)
      */
     public RichiestaPrenotazione validaRichiesta(RichiestaPrenotazione r) throws ValidazioneException {
+    
+         if (r == null) {
+            throw new ValidazioneException("La richiesta di prenotazione non può essere nulla.");
+        }
+        String codiceAulaNorm = validaENormalizzaCodiceAula(r.getCodiceAula());
+        String emailDocenteNorm = validaENormalizzaEmail(r.getEmailDocente());
+        if (r.getTipoAttivita() == null) {
+            throw new ValidazioneException("Il tipo di attività è obbligatorio.");
+        }
+        String denominazioneNorm = validaENormalizzaTesto(r.getDenominazione(), "Denominazione");
+        validaIntervallo(r.getInizio(), r.getFine());
+
+        LocalDate dataTermine = null;
+        if (r.isRicorrenteSettimanale()) {
+            if (r.getDataTermineRicorrenza() == null) {
+                throw new ValidazioneException("Per una prenotazione ricorrente è obbligatorio specificare la data di termine.");
+            }
+            if (r.getDataTermineRicorrenza().isBefore(r.getInizio().toLocalDate())) {
+                throw new ValidazioneException("La data di termine della ricorrenza non può precedere la data di inizio.");
+            }
+            dataTermine = r.getDataTermineRicorrenza();
+        }
+
+        return new RichiestaPrenotazione(
+                codiceAulaNorm,
+                emailDocenteNorm,
+                r.getTipoAttivita(),
+                denominazioneNorm,
+                r.getInizio(),
+                r.getFine(),
+                r.isRicorrenteSettimanale(),
+                dataTermine
+        );
     }
 }
