@@ -5,10 +5,11 @@
  */
 package it.unisa.diem.softeng.gestionale.service;
 
-import java.util.List;
+import java.util.*;
 import it.unisa.diem.softeng.gestionale.model.Aula;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;
 
 /**
  * @file AuleService.java
@@ -49,7 +50,21 @@ public class AuleService {
             ArchivioDipartimento archivio,
             ArchivioRepository repository,
             ValidazioneService validatore) {
+        this.archivio = archivio;
+        this.repository = repository;
+        this.validatore = validatore;
     }
+    /**
+    * Verifica che l'archivio non sia in modalita' sola lettura prima di una scrittura.
+    *
+    * @throws DominioException Se l'archivio si trova in modalita' sola lettura.
+    */
+    private void verificaOperativo() throws DominioException {
+        if (archivio.isSolaLettura()) {
+            throw new DominioException("Operazione non consentita: l'archivio è in modalità sola lettura.");
+        }
+    }
+
 
     /**
      * @brief Inserisce una nuova aula nell'archivio e persiste la modifica.
@@ -70,6 +85,22 @@ public class AuleService {
      */
     public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        validatore.validaDatiAula(codice, nome, edificio, piano, capienza);
+        Aula nuova = new Aula(codice, nome, edificio, piano, capienza);
+        if (archivio.esisteAula(nuova.getCodice())) {
+            throw new DominioException("Esiste già un'aula con codice '" + nuova.getCodice() + "'.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.aggiungiAula(nuova);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante l'inserimento dell'aula: " + e.getMessage(), e);
+        }
+
  
     }
 
@@ -96,6 +127,22 @@ public class AuleService {
             int nuovoPiano,
             int nuovaCapienza)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String codiceNorm = validatore.validaENormalizzaCodiceAula(codiceEsistente);
+        validatore.validaDatiAula(codiceNorm, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza);
+        if (!archivio.esisteAula(codiceNorm)) {
+            throw new DominioException("Nessuna aula trovata con codice '" + codiceNorm + "'.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.modificaAula(codiceNorm, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante la modifica dell'aula: " + e.getMessage(), e);
+        }
+
 
     }
 
@@ -114,6 +161,24 @@ public class AuleService {
      */
     public void eliminaAula(String codice)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String codiceNorm = validatore.validaENormalizzaCodiceAula(codice);
+        if (!archivio.esisteAula(codiceNorm)) {
+            throw new DominioException("Nessuna aula trovata con codice '" + codiceNorm + "'.");
+        }
+        if (archivio.haPrenotazioniPerAula(codiceNorm)) {
+            throw new DominioException("Impossibile eliminare l'aula '" + codiceNorm + "' perché è associata a prenotazioni in archivio.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.rimuoviAula(codiceNorm);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante l'eliminazione dell'aula: " + e.getMessage(), e);
+        }
+
  
     }
 
@@ -129,6 +194,10 @@ public class AuleService {
      * @see cercaAule(String, String, Integer, boolean)
      */
     public List<Aula> getTutteLeAule() {
+        List<Aula> lista = new ArrayList<>(archivio.getTutteLeAule());
+        lista.sort(Comparator.comparing(Aula::getCodice));
+        return lista;
+
     }
 
     /**
@@ -155,5 +224,32 @@ public class AuleService {
             Integer capienzaMinima,
             boolean sottostringaNome)
             throws ValidazioneException {
+        validatore.validaCapienzaMinima(capienzaMinima);
+
+        String codNorm = (filtroCodice != null && !filtroCodice.trim().isEmpty()) ? filtroCodice.trim() : null;
+        String nomeNorm = (filtroNome != null && !filtroNome.trim().isEmpty())
+                ? filtroNome.trim().toLowerCase(Locale.ROOT)
+                : null;
+
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula a : getTutteLeAule()) {
+            if (codNorm != null && !a.getCodice().equals(codNorm)) {
+                continue;
+            }
+            if (nomeNorm != null) {
+                String nomeAula = a.getNome().toLowerCase(Locale.ROOT);
+                boolean matchNome = sottostringaNome ? nomeAula.contains(nomeNorm) : nomeAula.equals(nomeNorm);
+                if (!matchNome) {
+                    continue;
+                }
+            }
+            if (capienzaMinima != null && a.getCapienza() < capienzaMinima) {
+                continue;
+            }
+            risultato.add(a);
+        }
+        return risultato;
     }
+
+    
 }
