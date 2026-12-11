@@ -8,11 +8,13 @@ package it.unisa.diem.softeng.gestionale.service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.List;
+import java.util.*;
 import it.unisa.diem.softeng.gestionale.model.Aula;
+import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.Prenotazione;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;
 /**
  * @file PrenotazioniService.java
  *
@@ -35,6 +37,12 @@ import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
  * @see SalvataggioException
  */
 public class PrenotazioniService {
+    private static final Comparator<Prenotazione> ORDINAMENTO_PRENOTAZIONI = Comparator
+            .comparing(Prenotazione::getInizio)
+            .thenComparing(Prenotazione::getFine)
+            .thenComparing(p -> p.getAula().getCodice())
+            .thenComparing(Prenotazione::getIdOccorrenza);
+
 
     private final ArchivioDipartimento archivio;
     private final ArchivioRepository repository;
@@ -57,8 +65,19 @@ public class PrenotazioniService {
             ArchivioRepository repository,
             ValidazioneService validatore,
             PianificatoreSerieEConflitti pianificatore) {
+        this.archivio = archivio;
+        this.repository = repository;
+        this.validatore = validatore;
+        this.pianificatore = pianificatore;
+
 
     }
+     private void verificaOperativo() throws DominioException {
+        if (archivio.isSolaLettura()) {
+            throw new DominioException("Operazione non consentita: l'archivio è in modalità sola lettura.");
+        }
+    }
+
 
     /**
      * @brief Cerca le aule disponibili per una data e fascia oraria (UC-07).
@@ -80,6 +99,28 @@ public class PrenotazioniService {
      */
     public List<Aula> cercaAuleDisponibili(
             LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws ValidazioneException {
+        validatore.validaFasciaOraria(data, oraInizio, oraFine);
+        LocalDateTime inizio = LocalDateTime.of(data, oraInizio);
+        LocalDateTime fine = LocalDateTime.of(data, oraFine);
+
+        List<Prenotazione> tuttePrenotazioni = archivio.getTutteLePrenotazioni();
+        List<Aula> disponibili = new ArrayList<>();
+
+        for (Aula aula : archivio.getTutteLeAule()) {
+            boolean occupata = false;
+            for (Prenotazione p : tuttePrenotazioni) {
+                if (p.getAula().equals(aula) && pianificatore.esisteSovrapposizione(p, inizio, fine)) {
+                    occupata = true;
+                    break;
+                }
+            }
+            if (!occupata) {
+                disponibili.add(aula);
+            }
+        }
+        disponibili.sort(Comparator.comparing(Aula::getCodice));
+        return disponibili;
+
 
     }
 
@@ -103,6 +144,27 @@ public class PrenotazioniService {
      */
     public void inserisciPrenotazione(RichiestaPrenotazione richiesta)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        RichiestaPrenotazione richiestaNorm = validatore.validaRichiesta(richiesta);
+
+        Aula aula = archivio.trovaAula(richiestaNorm.getCodiceAula()).orElseThrow(() ->
+                new DominioException("Aula non trovata in archivio: '" + richiestaNorm.getCodiceAula() + "'."));
+        Docente docente = archivio.trovaDocente(richiestaNorm.getEmailDocente()).orElseThrow(() ->
+                new DominioException("Docente non trovato in archivio: '" + richiestaNorm.getEmailDocente() + "'."));
+
+        List<Prenotazione> nuoveOccorrenze = pianificatore.generaOccorrenzeSettimanali(richiestaNorm, aula, docente);
+        pianificatore.verificaConflittiInterni(nuoveOccorrenze);
+        pianificatore.verificaConflittiConArchivio(nuoveOccorrenze, archivio.getTutteLePrenotazioni());
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.aggiungiPrenotazioni(nuoveOccorrenze);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante l'inserimento della prenotazione: " + e.getMessage(), e);
+        }
+
 
     }
 
@@ -124,6 +186,30 @@ public class PrenotazioniService {
      */
     public List<Prenotazione> getPrenotazioniOrdinate(
             String codiceAulaFiltro, String emailDocenteFiltro) throws ValidazioneException {
+        String aulaNorm = (codiceAulaFiltro != null && !codiceAulaFiltro.trim().isEmpty())
+                ? codiceAulaFiltro.trim()
+                : null;
+        String docenteNorm = (emailDocenteFiltro != null && !emailDocenteFiltro.trim().isEmpty())
+                ? validatore.validaENormalizzaEmail(emailDocenteFiltro)
+                : null;
+
+        if (aulaNorm != null && docenteNorm != null) {
+            throw new ValidazioneException("È possibile filtrare per aula oppure per docente, non contemporaneamente.");
+        }
+
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getTutteLePrenotazioni()) {
+            if (aulaNorm != null && !p.getAula().getCodice().equals(aulaNorm)) {
+                continue;
+            }
+            if (docenteNorm != null && !p.getDocente().getEmail().equals(docenteNorm)) {
+                continue;
+            }
+            risultato.add(p);
+        }
+        risultato.sort(ORDINAMENTO_PRENOTAZIONI);
+        return risultato;
+
     }
 
     /**
@@ -139,6 +225,29 @@ public class PrenotazioniService {
      */
     public void cancellaSingolaOccorrenza(String idOccorrenza)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String idNorm = validatore.validaENormalizzaTesto(idOccorrenza, "ID occorrenza");
+
+        Prenotazione trovata = null;
+        for (Prenotazione p : archivio.getTutteLePrenotazioni()) {
+            if (p.getIdOccorrenza().equals(idNorm)) {
+                trovata = p;
+                break;
+            }
+        }
+        if (trovata == null) {
+            throw new DominioException("Nessuna prenotazione trovata con ID '" + idNorm + "'.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.rimuoviPrenotazioni(Collections.singletonList(trovata));
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante la cancellazione della prenotazione: " + e.getMessage(), e);
+        }
+
 
     }
 
@@ -161,7 +270,23 @@ public class PrenotazioniService {
      */
     public int cancellaSerieDaIstanteConferma(String idSerie, LocalDateTime istanteConferma)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String serieNorm = validatore.validaENormalizzaTesto(idSerie, "ID serie");
+        if (istanteConferma == null) {
+            throw new ValidazioneException("L'istante di conferma non può essere nullo.");
+        }
+
+        List<Prenotazione> serie = trovaOccorrenzeSerie(serieNorm);
+        List<Prenotazione> daRimuovere = pianificatore.filtraDaIstanteInclusivo(serie, istanteConferma);
+        if (daRimuovere.isEmpty()) {
+            return 0;
+        }
+
+        rimuoviESalva(daRimuovere);
+        return daRimuovere.size();
     }
+
+   
 
     /**
      * @brief Cancella le occorrenze di una serie a partire da una data inclusiva (FI14.2, UC-10 4a).
@@ -182,6 +307,82 @@ public class PrenotazioniService {
      */
     public int cancellaSerieDaData(String idSerie, LocalDate dataDa)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String serieNorm = validatore.validaENormalizzaTesto(idSerie, "ID serie");
+        if (dataDa == null) {
+            throw new ValidazioneException("La data di inizio cancellazione non può essere nulla.");
+        }
+
+        List<Prenotazione> serie = trovaOccorrenzeSerie(serieNorm);
+        List<Prenotazione> daRimuovere = pianificatore.filtraDaDataInclusiva(serie, dataDa);
+        if (daRimuovere.isEmpty()) {
+            return 0;
+        }
+
+        rimuoviESalva(daRimuovere);
+        return daRimuovere.size();
+
 
     }
+    /**
+     * @brief Recupera tutte le occorrenze di prenotazione associate a una serie.
+     *
+     * Scorre le prenotazioni presenti nell'archivio raccogliendo quelle con
+     * identificativo di serie coincidente con idSerie.
+     *
+     * @param[in] idSerie Identificativo della serie di prenotazioni da cercare.
+     * @return Lista non vuota delle prenotazioni appartenenti alla serie indicata.
+     *
+     * @throws DominioException Se non risulta presente alcuna occorrenza per idSerie.
+     *
+     * @pre idSerie != null && !idSerie.trim().isEmpty()
+     * @pre archivio != null
+     * @post \result != null && !\result.isEmpty()
+     *
+     * @see Prenotazione::getIdSerie()
+     */
+    private List<Prenotazione> trovaOccorrenzeSerie(String idSerie) throws DominioException {
+        List<Prenotazione> serie = new ArrayList<>();
+        for (Prenotazione p : archivio.getTutteLePrenotazioni()) {
+            if (idSerie.equals(p.getIdSerie())) {
+                serie.add(p);
+            }
+        }
+        if (serie.isEmpty()) {
+            throw new DominioException("Nessuna serie di prenotazioni trovata con ID '" + idSerie + "'.");
+        }
+        return serie;
+    }
+    
+    /**
+     * @brief Rimuove le prenotazioni indicate dall'archivio e persiste il nuovo stato.
+     *
+     * Crea una copia di sicurezza dell'archivio prima della rimozione, applica la
+     * cancellazione in memoria e tenta il salvataggio tramite repository; in caso di
+     * errore di persistenza ripristina lo stato precedente e solleva SalvataggioException.
+     *
+     * @param[in] daRimuovere Lista delle prenotazioni da eliminare dall'archivio.
+     *
+     * @throws SalvataggioException Se il salvataggio sul repository fallisce dopo la rimozione.
+     *
+     * @pre daRimuovere != null
+     * @pre archivio != null && repository != null
+     * @post In caso di successo, le prenotazioni indicate sono rimosse e salvate su disco;
+     *       in caso di errore, lo stato dell'archivio in memoria e' ripristinato da backup.
+     *
+     * @see ArchivioDipartimento::creaCopiaDiSicurezza()
+     * @see ArchivioDipartimento::ripristinaDa(ArchivioDipartimento)
+     * @see ArchivioRepository::salva(ArchivioDipartimento)
+     */
+    private void rimuoviESalva(List<Prenotazione> daRimuovere) throws SalvataggioException {
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.rimuoviPrenotazioni(daRimuovere);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante la cancellazione della serie: " + e.getMessage(), e);
+        }
+    }
+
 }
