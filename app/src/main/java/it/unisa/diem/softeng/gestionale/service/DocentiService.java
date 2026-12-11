@@ -4,10 +4,14 @@
  * and open the template in the editor.
  */
 package it.unisa.diem.softeng.gestionale.service;
-import java.util.List;
+import java.util.ArrayList;
 import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+ 
 /**
  * @file DocentiService.java
  *
@@ -30,6 +34,13 @@ import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
  * @see SalvataggioException
  */
 public class DocentiService {
+    
+    private static final Comparator<Docente> ORDINAMENTO_DOCENTI = Comparator
+            .comparing((Docente d) -> d.getCognome().toLowerCase(Locale.ROOT))
+            .thenComparing(d -> d.getNome().toLowerCase(Locale.ROOT))
+            .thenComparing(Docente::getEmail)
+            .thenComparing(Docente::getCognome)
+            .thenComparing(Docente::getNome);
 
     private final ArchivioDipartimento archivio;
     private final ArchivioRepository repository;
@@ -49,7 +60,18 @@ public class DocentiService {
             ArchivioDipartimento archivio,
             ArchivioRepository repository,
             ValidazioneService validatore) {
+        this.archivio = archivio;
+        this.repository = repository;
+        this.validatore = validatore;
+
     }
+    
+    private void verificaOperativo() throws DominioException {
+        if (archivio.isSolaLettura()) {
+            throw new DominioException("Operazione non consentita: l'archivio è in modalità sola lettura.");
+        }
+    }
+
 
     /**
      * @brief Inserisce un nuovo docente nell'archivio e persiste la modifica.
@@ -67,6 +89,22 @@ public class DocentiService {
      */
     public void inserisciDocente(String email, String nome, String cognome)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        validatore.validaDatiDocente(email, nome, cognome);
+        Docente nuovo = new Docente(email, nome, cognome);
+        if (archivio.esisteDocente(nuovo.getEmail())) {
+            throw new DominioException("Esiste già un docente registrato con e-mail '" + nuovo.getEmail() + "'.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.aggiungiDocente(nuovo);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante l'inserimento del docente: " + e.getMessage(), e);
+        }
+
     }
 
     /**
@@ -84,6 +122,22 @@ public class DocentiService {
      */
     public void modificaDocente(String emailEsistente, String nuovoNome, String nuovoCognome)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String emailNorm = validatore.validaENormalizzaEmail(emailEsistente);
+        validatore.validaDatiDocente(emailNorm, nuovoNome, nuovoCognome);
+        if (!archivio.esisteDocente(emailNorm)) {
+            throw new DominioException("Nessun docente trovato con e-mail '" + emailNorm + "'.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.modificaDocente(emailNorm, nuovoNome, nuovoCognome);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante la modifica del docente: " + e.getMessage(), e);
+        }
+
     }
 
     /**
@@ -99,6 +153,24 @@ public class DocentiService {
      */
     public void eliminaDocente(String email)
             throws ValidazioneException, DominioException, SalvataggioException {
+        verificaOperativo();
+        String emailNorm = validatore.validaENormalizzaEmail(email);
+        if (!archivio.esisteDocente(emailNorm)) {
+            throw new DominioException("Nessun docente trovato con e-mail '" + emailNorm + "'.");
+        }
+        if (archivio.haPrenotazioniPerDocente(emailNorm)) {
+            throw new DominioException("Impossibile eliminare il docente '" + emailNorm + "' perché associato a prenotazioni in archivio.");
+        }
+
+        ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
+        archivio.rimuoviDocente(emailNorm);
+        try {
+            repository.salva(archivio);
+        } catch (ArchivioException e) {
+            archivio.ripristinaDa(backup);
+            throw new SalvataggioException("Salvataggio fallito durante l'eliminazione del docente: " + e.getMessage(), e);
+        }
+
     }
 
     /**
@@ -113,6 +185,10 @@ public class DocentiService {
      * @see cercaDocenti(CriterioDocente, String, boolean)
      */
     public List<Docente> getDocentiOrdinati() {
+        List<Docente> lista = new ArrayList<>(archivio.getTuttiIDocenti());
+        lista.sort(ORDINAMENTO_DOCENTI);
+        return lista;
+
 
     }
 
@@ -133,6 +209,34 @@ public class DocentiService {
      * @see getDocentiOrdinati()
      */
     public List<Docente> cercaDocenti(
-            CriterioDocente criterio, String testo, boolean sottostringaCognome) {
+            CriterioDocente criterio, String testo, boolean sottostringaCognome) throws ValidazioneException {
+       if (criterio == null) {
+            throw new ValidazioneException("Il criterio di ricerca docente è obbligatorio.");
+        }
+        List<Docente> ordinati = getDocentiOrdinati();
+        if (testo == null || testo.trim().isEmpty()) {
+            return ordinati;
+        }
+        String filtroNorm = testo.trim().toLowerCase(Locale.ROOT);
+        List<Docente> risultato = new ArrayList<>();
+
+        for (Docente d : ordinati) {
+            if (criterio == CriterioDocente.COGNOME) {
+                String cognomeDocente = d.getCognome().toLowerCase(Locale.ROOT);
+                boolean match = sottostringaCognome
+                        ? cognomeDocente.contains(filtroNorm)
+                        : cognomeDocente.equals(filtroNorm);
+                if (match) {
+                    risultato.add(d);
+                }
+            } else if (criterio == CriterioDocente.EMAIL) {
+                if (d.getEmail().equals(filtroNorm)) {
+                    risultato.add(d);
+                }
+            }
+        }
+        return risultato;
+    }
+ 
     }
 }
