@@ -129,7 +129,7 @@ public class ValidazioneService {
      * @see Aula
      * @see AuleService::inserisciAula(String, String, String, int, int)
      */
-    public void validaDatiAula(String codice, String nome, String edificio, int piano, int capienza){
+    public void validaDatiAula(String codice, String nome, String edificio, int piano, int capienza) throws ValidazioneException{
         try {
             new Aula(codice, nome, edificio, piano, capienza);
         } catch (IllegalArgumentException e) {

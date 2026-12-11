@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import it.unisa.diem.softeng.gestionale.model.Docente;
 import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
 import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -88,7 +89,7 @@ public class DocentiService {
      * @see ValidazioneService::validaDatiDocente(String, String, String)
      */
     public void inserisciDocente(String email, String nome, String cognome)
-            throws ValidazioneException, DominioException, SalvataggioException {
+            throws ValidazioneException, DominioException, SalvataggioException, ArchivioException {
         verificaOperativo();
         validatore.validaDatiDocente(email, nome, cognome);
         Docente nuovo = new Docente(email, nome, cognome);
