@@ -65,6 +65,16 @@ public final class RichiestaPrenotazione {
             boolean ricorrenteSettimanale,
             LocalDate dataTermineRicorrenza) {
         
+        this.codiceAula = codiceAula;
+        this.emailDocente = emailDocente;
+        this.tipoAttivita = tipoAttivita;
+        this.denominazione = denominazione;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.ricorrenteSettimanale = ricorrenteSettimanale;
+        this.dataTermineRicorrenza = dataTermineRicorrenza;
+    
+        
     }
 
     /**
@@ -74,7 +84,7 @@ public final class RichiestaPrenotazione {
      * @see getEmailDocente()
      */
     public String getCodiceAula() {
-        
+        return codiceAula;
     }
 
     /**
@@ -84,7 +94,7 @@ public final class RichiestaPrenotazione {
      * @see getCodiceAula()
      */
     public String getEmailDocente() {
-        
+        return emailDocente;
     }
 
     /**
@@ -94,7 +104,7 @@ public final class RichiestaPrenotazione {
      * @see TipoAttivita
      */
     public TipoAttivita getTipoAttivita() {
-        
+        return tipoAttività;
     }
 
     /**
@@ -103,7 +113,7 @@ public final class RichiestaPrenotazione {
      * @return Denominazione testuale.
      */
     public String getDenominazione() {
-        
+        return denominazione;
     }
 
     /**
@@ -113,7 +123,7 @@ public final class RichiestaPrenotazione {
      * @see getFine()
      */
     public LocalDateTime getInizio() {
-        
+        return inizio;
     }
 
     /**
@@ -123,7 +133,7 @@ public final class RichiestaPrenotazione {
      * @see getInizio()
      */
     public LocalDateTime getFine() {
-        
+        return fine;
     }
 
     /**
@@ -133,7 +143,7 @@ public final class RichiestaPrenotazione {
      * @see getDataTermineRicorrenza()
      */
     public boolean isRicorrenteSettimanale() {
-        
+        return ricorrenzaSettimanale;
     }
 
     /**
@@ -143,15 +153,36 @@ public final class RichiestaPrenotazione {
      * @see isRicorrenteSettimanale()
      */
     public LocalDate getDataTermineRicorrenza() {
-        
+        return dataTermineRicorrenza;
     }
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
+    if (!(o instanceof RichiestaPrenotazione)) return false;
+    RichiestaPrenotazione that = (RichiestaPrenotazione) o;
+    return ricorrenteSettimanale == that.ricorrenteSettimanale
+            && Objects.equals(codiceAula, that.codiceAula)
+            && Objects.equals(emailDocente, that.emailDocente)
+            && tipoAttivita == that.tipoAttivita
+            && Objects.equals(denominazione, that.denominazione)
+            && Objects.equals(inizio, that.inizio)
+            && Objects.equals(fine, that.fine)
+            && Objects.equals(dataTermineRicorrenza, that.dataTermineRicorrenza);
     }
 
     @Override
     public int hashCode() {
+        return Objects.hash(
+            codiceAula,
+            emailDocente,
+            tipoAttivita,
+            denominazione,
+            inizio,
+            fine,
+            ricorrenteSettimanale,
+            dataTermineRicorrenza
+    );
 
     }
 }
