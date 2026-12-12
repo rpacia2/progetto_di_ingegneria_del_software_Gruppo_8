@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.diem.softeng.gestionale.controller.DocentiController">
+    <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/></padding>
+    <children>
+        <TitledPane text="Ricerca e Filtri" collapsible="false">
+            <content>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Criterio:"/>
+                        <ComboBox fx:id="cmbCriterio" prefWidth="120.0"/>
+                        <Label text="Testo:"/>
+                        <TextField fx:id="txtTestoFiltro" prefWidth="180.0"/>
+                        <CheckBox fx:id="chkSottostringaCognome" text="Sottostringa cognome"/>
+                        <Button fx:id="btnCerca" text="Cerca" onAction="#onCerca"/>
+                        <Button fx:id="btnReset" text="Reset" onAction="#onResetFiltri"/>
+                    </children>
+                </HBox>
+            </content>
+        </TitledPane>
+
+        <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+            <children>
+                <TitledPane text="Elenco Docenti (ordinato alfabeticamente)" collapsible="false" HBox.hgrow="ALWAYS" maxHeight="Infinity">
+                    <content>
+                        <TableView fx:id="tblDocenti">
+                            <columns>
+                                <TableColumn fx:id="colCognome" text="Cognome" prefWidth="150.0"/>
+                                <TableColumn fx:id="colNome" text="Nome" prefWidth="150.0"/>
+                                <TableColumn fx:id="colEmail" text="Email" prefWidth="230.0"/>
+                            </columns>
+                        </TableView>
+                    </content>
+                </TitledPane>
+
+                <TitledPane text="Dettaglio Docente" collapsible="false" prefWidth="360.0" maxHeight="Infinity">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <children>
+                                        <Label text="Email (*):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtEmail" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                        <Label text="Nome:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtNome" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                        <Label text="Cognome:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtCognome" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                    </children>
+                                </GridPane>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button fx:id="btnInserisci" text="Inserisci" onAction="#onInserisci"/>
+                                        <Button fx:id="btnModifica" text="Modifica" onAction="#onModifica"/>
+                                        <Button fx:id="btnElimina" text="Elimina" onAction="#onElimina"/>
+                                        <Button fx:id="btnPulisci" text="Pulisci" onAction="#onPulisci"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+            </children>
+        </HBox>
+    </children>
+</VBox>
