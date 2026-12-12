@@ -14,6 +14,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+
+
 /**
  * @brief Converte i dati inseriti nei form JavaFX.
  *
@@ -22,6 +27,9 @@ import java.time.LocalTime;
  * @see PrenotazioniController
  */
 public final class InputParser {
+    private static final DateTimeFormatter ORA_FMT = DateTimeFormatter.ofPattern("HH:mm")
+            .withResolverStyle(ResolverStyle.STRICT);
+
 
     /**
      * @brief Impedisce la costruzione della classe di utilità.
@@ -39,7 +47,15 @@ public final class InputParser {
      * @post In caso di successo il risultato segue il contratto di restituzione.
      */
     public static int parseIntero(String testo, String nomeCampo) throws ValidazioneException {
-        return 0;
+        if (testo == null || testo.trim().isEmpty()) {
+            throw new ValidazioneException("Il campo '" + nomeCampo + "' è obbligatorio.");
+        }
+        try {
+            return Integer.parseInt(testo.trim());
+        } catch (NumberFormatException e) {
+            throw new ValidazioneException("Il campo '" + nomeCampo + "' deve essere un numero intero valido.", e);
+        }
+
     }
 
     /**
@@ -52,7 +68,15 @@ public final class InputParser {
      * @post In caso di successo il risultato segue il contratto di restituzione.
      */
     public static Integer parseInteroOpzionale(String testo, String nomeCampo) throws ValidazioneException {
-        return null;
+         if (testo == null || testo.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.parseInt(testo.trim());
+        } catch (NumberFormatException e) {
+            throw new ValidazioneException("Il campo '" + nomeCampo + "' deve essere un numero intero valido.", e);
+        }
+
     }
 
     /**
@@ -65,7 +89,15 @@ public final class InputParser {
      * @post In caso di successo il risultato segue il contratto di restituzione.
      */
     public static LocalTime parseOra(String testo, String nomeCampo) throws ValidazioneException {
-        return null;
+        if (testo == null || testo.trim().isEmpty()) {
+            throw new ValidazioneException("Il campo '" + nomeCampo + "' è obbligatorio (formato HH:mm).");
+        }
+        try {
+            return LocalTime.parse(testo.trim(), ORA_FMT);
+        } catch (DateTimeParseException e) {
+            throw new ValidazioneException("Formato orario non valido per '" + nomeCampo + "'. Utilizzare HH:mm (es. 09:30).", e);
+        }
+
     }
 
     /**
@@ -79,6 +111,12 @@ public final class InputParser {
      * @post In caso di successo il risultato segue il contratto di restituzione.
      */
     public static LocalDateTime componi(LocalDate data, LocalTime ora, String nomeCampo) throws ValidazioneException {
-        return null;
+         if (data == null) {
+            throw new ValidazioneException("La data per '" + nomeCampo + "' è obbligatoria.");
+        }
+        if (ora == null) {
+            throw new ValidazioneException("L'orario per '" + nomeCampo + "' è obbligatorio.");
+        }
+        return LocalDateTime.of(data, ora);
     }
 }
