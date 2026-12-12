@@ -11,6 +11,8 @@ package it.unisa.diem.softeng.gestionale.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 
 /**
  * @brief Coordina le tre schede e la barra di stato.
@@ -37,20 +39,28 @@ public class MainController {
      * @brief Controller della vista inclusa aule.fxml.
      */
     @FXML
-    private AuleController auleController;
+    private AuleController auleViewController;
 
     /**
      * @brief Controller della vista inclusa docenti.fxml.
      */
     @FXML
-    private DocentiController docentiController;
+    private DocentiController docentiViewController;
 
     /**
      * @brief Controller della vista inclusa prenotazioni.fxml.
      */
     @FXML
-    private PrenotazioniController prenotazioniController;
-
+    private PrenotazioniController prenotazioniViewController;
+    
+    @FXML
+    private TabPane tabPane;
+    @FXML
+    private Tab tabAule;
+    @FXML
+    private Tab tabDocenti;
+    @FXML
+    private Tab tabPrenotazioni;
     /**
      * @brief Collega gli esiti e configura il cambio scheda.
      * @pre FXMLLoader ha iniettato le etichette e i tre controller inclusi.
@@ -58,9 +68,35 @@ public class MainController {
      */
     @FXML
     private void initialize() {
-        auleController.setNotificaEsito(this::aggiornaEsito);
-        docentiController.setNotificaEsito(this::aggiornaEsito);
-        prenotazioniController.setNotificaEsito(this::aggiornaEsito);
+          if (lblStatoArchivio != null) {
+            lblStatoArchivio.setText("Stato archivio: Operativo (Lettura/Scrittura)");
+        }
+        if (lblEsito != null) {
+            lblEsito.setText("Esito: Pronto.");
+        }
+
+        if (auleViewController != null) {
+            auleViewController.setNotificaEsito(this::aggiornaEsito);
+        }
+        if (docentiViewController != null) {
+            docentiViewController.setNotificaEsito(this::aggiornaEsito);
+        }
+        if (prenotazioniViewController != null) {
+            prenotazioniViewController.setNotificaEsito(this::aggiornaEsito);
+        }
+
+        if (tabPane != null) {
+            tabPane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -> {
+                if (newTab == tabAule && auleViewController != null) {
+                    auleViewController.aggiorna();
+                } else if (newTab == tabDocenti && docentiViewController != null) {
+                    docentiViewController.aggiorna();
+                } else if (newTab == tabPrenotazioni && prenotazioniViewController != null) {
+                    prenotazioniViewController.aggiorna();
+                }
+            });
+        }
+
     }
 
     /**
@@ -69,7 +105,23 @@ public class MainController {
      * @pre Vista inizializzata e chiamata sul thread JavaFX.
      * @post Lo stato viene visualizzato e i tre controller ricevono setModificaAbilitata(!bloccato).
      */
-    public void impostaModalitaSolaLettura(boolean bloccato) {
+    public void impostaModalitaSolaLettura(boolean solaLettura) {
+         if (lblStatoArchivio != null) {
+            if (solaLettura) {
+                lblStatoArchivio.setText("Stato archivio: Modalità Sola Lettura");
+            } else {
+                lblStatoArchivio.setText("Stato archivio: Operativo (Lettura/Scrittura)");
+            }
+        }
+        if (auleViewController != null) {
+            auleViewController.setModificaAbilitata(!solaLettura);
+        }
+        if (docentiViewController != null) {
+            docentiViewController.setModificaAbilitata(!solaLettura);
+        }
+        if (prenotazioniViewController != null) {
+            prenotazioniViewController.setModificaAbilitata(!solaLettura);
+        }
     }
 
     /**
@@ -79,6 +131,8 @@ public class MainController {
      * @post lblEsito contiene il messaggio ricevuto.
      */
     public void aggiornaEsito(String messaggio) {
-        lblEsito.setText(messaggio);
+         if (lblEsito != null) {
+            lblEsito.setText("Esito: " + (messaggio != null ? messaggio : ""));
+        }
     }
 }
