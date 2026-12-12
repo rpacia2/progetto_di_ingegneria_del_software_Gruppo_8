@@ -9,10 +9,31 @@
 
 package it.unisa.diem.softeng.gestionale.controller;
 
+import it.unisa.diem.softeng.gestionale.model.Docente;
+import it.unisa.diem.softeng.gestionale.service.CriterioDocente;
 import it.unisa.diem.softeng.gestionale.service.DocentiService;
-import java.util.Objects;
-import java.util.function.Consumer;
+import it.unisa.diem.softeng.gestionale.service.DominioException;
+import it.unisa.diem.softeng.gestionale.service.SalvataggioException;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;
+import it.unisa.diem.softeng.gestionale.service.ValidazioneException;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Consumer;
+
 
 /**
  * @brief Gestisce i docenti (UC-04–UC-06).
@@ -31,7 +52,31 @@ public class DocentiController {
     /**
      * @brief Callback della finestra principale per gli esiti positivi.
      */
-    private Consumer<String> notificaEsito;
+    private Consumer<String> notificaEsito = msg -> {};
+    private final ObservableList<Docente> docentiObservable = FXCollections.observableArrayList();
+    private boolean modificaAbilitata = true;
+    private boolean avvisoVuotoMostrato = false;
+    
+    
+    @FXML private ComboBox<CriterioDocente> cmbCriterio;
+    @FXML private TextField txtTestoFiltro;
+    @FXML private CheckBox chkSottostringaCognome;
+    @FXML private Button btnCerca;
+    @FXML private Button btnReset;
+
+    @FXML private TableView<Docente> tblDocenti;
+    @FXML private TableColumn<Docente, String> colCognome;
+    @FXML private TableColumn<Docente, String> colNome;
+    @FXML private TableColumn<Docente, String> colEmail;
+
+    @FXML private TextField txtEmail;
+    @FXML private TextField txtNome;
+    @FXML private TextField txtCognome;
+
+    @FXML private Button btnInserisci;
+    @FXML private Button btnModifica;
+    @FXML private Button btnElimina;
+    @FXML private Button btnPulisci;
 
     /**
      * @brief Riceve il servizio della scheda.
@@ -42,7 +87,8 @@ public class DocentiController {
     public DocentiController(DocentiService docentiService) {
         this.docentiService = Objects.requireNonNull(docentiService, "docentiService");
     }
-
+    
+    
     /**
      * @brief Configura colonne, selezione e azioni della scheda.
      * @pre FXMLLoader ha iniettato i controlli della vista.
@@ -50,6 +96,39 @@ public class DocentiController {
      */
     @FXML
     private void initialize() {
+         cmbCriterio.setItems(FXCollections.observableArrayList(CriterioDocente.values()));
+        cmbCriterio.getSelectionModel().select(CriterioDocente.COGNOME);
+        cmbCriterio.valueProperty().addListener((obs, oldVal, newVal) -> {
+            boolean isCognome = newVal == CriterioDocente.COGNOME;
+            chkSottostringaCognome.setDisable(!isCognome);
+            if (!isCognome) {
+                chkSottostringaCognome.setSelected(false);
+            }
+        });
+
+        colCognome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCognome()));
+        colNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome()));
+        colEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
+
+        tblDocenti.setItems(docentiObservable);
+        tblDocenti.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
+            if (newSel != null) {
+                txtEmail.setText(newSel.getEmail());
+                txtNome.setText(newSel.getNome());
+                txtCognome.setText(newSel.getCognome());
+                txtEmail.setDisable(true);
+                aggiornaStatoBottoni(true);
+            } else {
+                txtEmail.setDisable(!modificaAbilitata);
+                aggiornaStatoBottoni(false);
+            }
+        });
+
+        aggiorna();
+        if (docentiObservable.isEmpty() && !avvisoVuotoMostrato) {
+            avvisoVuotoMostrato = true;
+            mostraAvvisoInformativo("Elenco Docenti", "Nessun docente presente in archivio.");
+        }
     }
 
     /**
@@ -60,6 +139,11 @@ public class DocentiController {
      * @post Le liste riflettono i servizi, le selezioni delle TableView sono cancellate e il form torna allo stato iniziale senza riferimenti alle vecchie entità.
      */
     public void aggiorna() {
+        List<Docente> ordinati = docentiService.getDocentiOrdinati();
+        docentiObservable.setAll(ordinati);
+        tblDocenti.getSelectionModel().clearSelection();
+        pulisciCampiDettaglio();
+        aggiornaStatoBottoni(false);
     }
 
     /**
@@ -70,6 +154,26 @@ public class DocentiController {
      * @see MainController.impostaModalitaSolaLettura(boolean)
      */
     public void setModificaAbilitata(boolean abilitata) {
+        this.modificaAbilitata = abilitata;
+        boolean selezionato = tblDocenti.getSelectionModel().getSelectedItem() != null;
+        txtEmail.setDisable(!abilitata || selezionato);
+        txtNome.setDisable(!abilitata);
+        txtCognome.setDisable(!abilitata);
+        aggiornaStatoBottoni(selezionato);
+
+    }
+    
+    private void aggiornaStatoBottoni(boolean rigaSelezionata) {
+        btnInserisci.setDisable(!modificaAbilitata || rigaSelezionata);
+        btnModifica.setDisable(!modificaAbilitata || !rigaSelezionata);
+        btnElimina.setDisable(!modificaAbilitata || !rigaSelezionata);
+    }
+    
+    private void pulisciCampiDettaglio() {
+        txtEmail.clear();
+        txtNome.clear();
+        txtCognome.clear();
+        txtEmail.setDisable(!modificaAbilitata);
     }
 
     /**
@@ -87,9 +191,23 @@ public class DocentiController {
      * @brief Richiede l’inserimento dei dati del form.
      * @pre Vista inizializzata, modifiche abilitate e chiamata sul thread JavaFX.
      * @post Se i dati sono validi e la chiave è univoca, il nuovo elemento appare nella tabella.
+     * @throws ArchivioException
      */
     @FXML
-    private void onInserisci() {
+    private void onInserisci() throws ArchivioException {
+        try {
+            docentiService.inserisciDocente(txtEmail.getText(), txtNome.getText(), txtCognome.getText());
+            aggiorna();
+            notificaEsito.accept("Docente inserito correttamente.");
+        } catch (ValidazioneException e) {
+            mostraErroreBloccante("Errore di validazione", e.getMessage());
+        } catch (SalvataggioException e) {
+            mostraErroreBloccante("Errore di salvataggio", e.getMessage());
+            aggiorna();
+        } catch (DominioException e) {
+            mostraErroreBloccante("Operazione non consentita", e.getMessage());
+        }
+
     }
 
     /**
@@ -98,7 +216,24 @@ public class DocentiController {
      * @post In caso di successo i dati sono aggiornati e la chiave (indirizzo e-mail) resta invariata.
      */
     @FXML
-    private void onModifica() {
+    private void onModifica(){
+        Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            mostraErroreBloccante("Selezione mancante", "Selezionare un docente dall'elenco prima di modificare.");
+            return;
+        }
+        try {
+            docentiService.modificaDocente(selezionato.getEmail(), txtNome.getText(), txtCognome.getText());
+            aggiorna();
+            notificaEsito.accept("Docente modificato correttamente.");
+        } catch (ValidazioneException e) {
+            mostraErroreBloccante("Errore di validazione", e.getMessage());
+        } catch (SalvataggioException e) {
+            mostraErroreBloccante("Errore di salvataggio", e.getMessage());
+            aggiorna();
+        } catch (DominioException e) {
+            mostraErroreBloccante("Operazione non consentita", e.getMessage());
+        }
     }
 
     /**
@@ -108,6 +243,26 @@ public class DocentiController {
      */
     @FXML
     private void onElimina() {
+        Docente selezionato = tblDocenti.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            mostraErroreBloccante("Selezione mancante", "Selezionare un docente dall'elenco prima di eliminare.");
+            return;
+        }
+        if (!chiediConferma("Conferma eliminazione", "Eliminare definitivamente il docente '" + selezionato.getEmail() + "'?")) {
+            return;
+        }
+        try {
+            docentiService.eliminaDocente(selezionato.getEmail());
+            aggiorna();
+            notificaEsito.accept("Docente eliminato.");
+        } catch (ValidazioneException e) {
+            mostraErroreBloccante("Errore di validazione", e.getMessage());
+        } catch (SalvataggioException e) {
+            mostraErroreBloccante("Errore di salvataggio", e.getMessage());
+            aggiorna();
+        } catch (DominioException e) {
+            mostraErroreBloccante("Impossibile eliminare il docente", e.getMessage());
+        }
     }
 
     /**
@@ -117,6 +272,27 @@ public class DocentiController {
      */
     @FXML
     private void onCerca() {
+        try {
+            CriterioDocente criterio = cmbCriterio.getValue();
+            List<Docente> trovati = docentiService.cercaDocenti(
+                    criterio,
+                    txtTestoFiltro.getText(),
+                    chkSottostringaCognome.isSelected()
+            );
+            docentiObservable.setAll(trovati);
+            tblDocenti.getSelectionModel().clearSelection();
+            pulisciCampiDettaglio();
+            aggiornaStatoBottoni(false);
+
+            if (trovati.isEmpty()) {
+                mostraAvvisoInformativo("Ricerca Docenti", "Nessun docente corrisponde ai criteri impostati.");
+                notificaEsito.accept("Trovati 0 docenti.");
+            } else {
+                notificaEsito.accept("Trovati " + trovati.size() + " docenti.");
+            }
+        } catch (ValidazioneException e) {
+            mostraErroreBloccante("Parametri di ricerca non validi", e.getMessage());
+        }
     }
 
     /**
@@ -126,6 +302,11 @@ public class DocentiController {
      */
     @FXML
     private void onResetFiltri() {
+        cmbCriterio.getSelectionModel().select(CriterioDocente.COGNOME);
+        txtTestoFiltro.clear();
+        chkSottostringaCognome.setSelected(false);
+        aggiorna();
+        notificaEsito.accept("Filtri docenti ripristinati.");
     }
 
     /**
@@ -135,6 +316,9 @@ public class DocentiController {
      */
     @FXML
     private void onPulisci() {
+        tblDocenti.getSelectionModel().clearSelection();
+        pulisciCampiDettaglio();
+        aggiornaStatoBottoni(false);
     }
 
     /**
@@ -144,6 +328,16 @@ public class DocentiController {
      * @post Alla chiusura del dialogo Alert.ERROR il controllo torna al chiamante.
      */
     private void mostraErroreBloccante(String messaggio) {
+        mostraErroreBloccante("Errore", messaggio);
+
+    }
+    
+    private void mostraErroreBloccante(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     /**
@@ -154,9 +348,18 @@ public class DocentiController {
      * @post Alla chiusura del dialogo Alert.CONFIRMATION il controllo torna al chiamante.
      */
     private boolean chiediConferma(String messaggio) {
-        return false;
+        return chiediConferma("Conferma", messaggio);
     }
-
+    
+    private boolean chiediConferma(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        Optional<ButtonType> scelta = alert.showAndWait();
+        return scelta.isPresent() && scelta.get() == ButtonType.OK;
+    }
+    
     /**
      * @brief Mostra un avviso informativo modale.
      * @param[in] messaggio Testo da visualizzare all’operatore.
@@ -164,5 +367,14 @@ public class DocentiController {
      * @post Alla chiusura del dialogo Alert.INFORMATION il controllo torna al chiamante.
      */
     private void mostraAvvisoInformativo(String messaggio) {
+        mostraAvvisoInformativo("Informazione", messaggio);
+    }
+    
+    private void mostraAvvisoInformativo(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
