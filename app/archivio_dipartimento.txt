@@ -1,0 +1,20 @@
+ARCHIVIO|1
+AULA|a|I|E2|1|180
+AULA|b|H|E2|1|180
+AULA|c|L|E2|1|80
+AULA|d|B|E2|0|80
+AULA|e|A|E2|0|80
+DOCENTE|ftortorella@unisa.it|Francesco|Tortorella
+DOCENTE|galbano@unisa.it|Giovannina|Albano
+DOCENTE|wzamboni@unisa.it|Walter|Zamboni
+DOCENTE|vzampoli@unisa.it|Vittorio|Zampoli
+PRENOTAZIONE|102c6915-a962-4c0c-8d4c-239ecadcddf5|||b|ftortorella@unisa.it|ESAME|esame di fondamenti|2026-12-12T08:30|2026-12-12T12:30
+PRENOTAZIONE|76f92aaf-f852-4eef-9e89-129deaa22d49|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-09-21T08:30|2026-09-21T10:30
+PRENOTAZIONE|1a599316-5a94-4dfa-9178-64e7d405507b|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-09-28T08:30|2026-09-28T10:30
+PRENOTAZIONE|362ceeb3-d4a8-4fa6-bac2-bb30dd4aa0ca|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-10-05T08:30|2026-10-05T10:30
+PRENOTAZIONE|e6c7c8af-4048-486d-8948-3412e507af3d|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-10-12T08:30|2026-10-12T10:30
+PRENOTAZIONE|997115cb-2b89-4e12-8d2a-dc9f77dc048e|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-10-19T08:30|2026-10-19T10:30
+PRENOTAZIONE|b65520e5-e049-4a13-9990-700170a10b23|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-10-26T08:30|2026-10-26T10:30
+PRENOTAZIONE|51325ea7-b539-48fb-a975-232469e1f56d|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-11-02T08:30|2026-11-02T10:30
+PRENOTAZIONE|706ae1fb-023d-4a5d-9bb1-dfed026696e9|21a98b65-b1c7-46c0-a6f9-be312a76ceb0|2026-12-22|a|wzamboni@unisa.it|LEZIONE|Elettrotecnica (I-Z)|2026-11-09T08:30|2026-11-09T10:30
+PRENOTAZIONE|363cdf70-9509-4b1a-925a-bd5e4719ebd3|b19322f3-14f4-4986-a4d0-66f3c93286a5|2026-12-12|c|galbano@unisa.it|LEZIONE|ciao|2026-12-05T08:30|2026-12-05T15:30

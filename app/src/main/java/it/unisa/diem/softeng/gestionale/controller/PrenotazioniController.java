@@ -194,7 +194,7 @@ public class PrenotazioniController {
 
         colPrenInizio.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getInizio().format(DATA_ORA_UI)));
         colPrenFine.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFine().format(DATA_ORA_UI)));
-        colPrenAula.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAula().getCodice()));
+        colPrenAula.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAula().getNome()));
         colPrenDocente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDocente().getEmail()));
         colPrenTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoAttivita().name()));
         colPrenDenominazione.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDenominazione()));

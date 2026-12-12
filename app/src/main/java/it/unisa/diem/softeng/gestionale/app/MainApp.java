@@ -5,6 +5,32 @@
  */
 package it.unisa.diem.softeng.gestionale.app;
 
+import it.unisa.diem.softeng.gestionale.controller.AuleController;
+import it.unisa.diem.softeng.gestionale.controller.DocentiController;
+import it.unisa.diem.softeng.gestionale.controller.MainController;
+import it.unisa.diem.softeng.gestionale.controller.PrenotazioniController;
+import it.unisa.diem.softeng.gestionale.model.ArchivioDipartimento;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioException;
+import it.unisa.diem.softeng.gestionale.persistence.ArchivioRepository;
+import it.unisa.diem.softeng.gestionale.persistence.StreamArchivioRepository;
+import it.unisa.diem.softeng.gestionale.service.AuleService;
+import it.unisa.diem.softeng.gestionale.service.DocentiService;
+import it.unisa.diem.softeng.gestionale.service.PianificatoreSerieEConflitti;
+import it.unisa.diem.softeng.gestionale.service.PrenotazioniService;
+import it.unisa.diem.softeng.gestionale.service.ValidazioneService;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import java.util.Objects;
+
+
 /**
  * @file MainApp.java
  * @brief Punto di ingresso e coordinatore del bootstrap dell'applicazione JavaFX (UC-11).
@@ -19,10 +45,6 @@ package it.unisa.diem.softeng.gestionale.app;
  * @author Christian Raimo
  * @date 2026-12-07
  */
-
-
-import javafx.application.Application;
-import javafx.stage.Stage;
 
 /**
  * @brief Classe principale dell'applicazione JavaFX incaricata del bootstrap (UC-11).
@@ -54,6 +76,8 @@ import javafx.stage.Stage;
  * @see MainController::impostaModalitaSolaLettura(boolean)
  */
 public class MainApp extends Application {
+    
+    private static final String MAIN_FXML_PATH = "/it/unisa/diem/softeng/gestionale/view/main.fxml";
 
     /**
      * @brief Punto di ingresso standard del programma Java.
@@ -74,7 +98,9 @@ public class MainApp extends Application {
      * @see javafx.application.Application::launch(String...)
      */
     public static void main(String[] args) {
-        // TODO: implementare il lancio dell'applicazione JavaFX
+        Objects.requireNonNull(args, "args");
+        launch(args);
+
     }
 
     /**
@@ -124,7 +150,77 @@ public class MainApp extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // TODO: implementare la sequenza di bootstrap UC-11
+        Objects.requireNonNull(primaryStage, "primaryStage");
+
+        File fileArchivio = new File(System.getProperty("user.dir"), "archivio_dipartimento.txt");
+        ArchivioRepository repository = new StreamArchivioRepository(fileArchivio);
+
+        ArchivioDipartimento archivio;
+        String erroreCaricamento = null;
+        try {
+            archivio = repository.carica();
+        } catch (ArchivioException e) {
+            archivio = ArchivioDipartimento.vuotoSolaLettura();
+            erroreCaricamento = e.getMessage();
+        }
+
+        ValidazioneService validazioneService = new ValidazioneService();
+        PianificatoreSerieEConflitti pianificatore = new PianificatoreSerieEConflitti();
+        AuleService auleService = new AuleService(archivio, repository, validazioneService);
+        DocentiService docentiService = new DocentiService(archivio, repository, validazioneService);
+        PrenotazioniService prenotazioniService = new PrenotazioniService(
+                archivio, repository, validazioneService, pianificatore);
+
+        URL fxmlUrl = getClass().getResource(MAIN_FXML_PATH);
+        if (fxmlUrl == null) {
+            throw new IOException("Risorsa FXML non trovata nel classpath: " + MAIN_FXML_PATH);
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        loader.setControllerFactory(type -> {
+            if (type == MainController.class) {
+                return new MainController();
+            }
+            if (type == AuleController.class) {
+                return new AuleController(auleService);
+            }
+            if (type == DocentiController.class) {
+                return new DocentiController(docentiService);
+            }
+            if (type == PrenotazioniController.class) {
+                return new PrenotazioniController(prenotazioniService, auleService, docentiService);
+            }
+            try {
+                return type.getDeclaredConstructor().newInstance();
+            } catch (Exception ex) {
+                throw new RuntimeException("Impossibile istanziare il controller: " + type.getName(), ex);
+            }
+        });
+
+        Parent root = loader.load();
+        MainController mainController = loader.getController();
+
+        Scene scene = new Scene(root, 1100, 760);
+        primaryStage.setTitle("Gestionale Aule e Prenotazioni - DIEM");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+        if (archivio.isSolaLettura()) {
+            if (mainController != null) {
+                mainController.impostaModalitaSolaLettura(true);
+            }
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.initOwner(primaryStage);
+            alert.setTitle("Errore caricamento archivio - Modalità Sola Lettura");
+            alert.setHeaderText("Impossibile leggere o validare il file di archivio locale.");
+            alert.setContentText(
+                    (erroreCaricamento != null ? erroreCaricamento + "\n\n" : "")
+                            + "Il file su disco non è stato modificato né sovrascritto.\n"
+                            + "Le liste mostrate sono vuote e non rappresentano il contenuto del file.\n\n"
+                            + "Avvio in Modalità Sola Lettura: inserimento, modifica ed eliminazione sono disabilitati.");
+            alert.showAndWait();
+        }
+
     }
 }
 
