@@ -447,7 +447,7 @@ public class PrenotazioniController {
         }
         if (!chiediConferma("Conferma cancellazione",
                 "Cancellare la singola occorrenza del " + selezionata.getInizio().format(DATA_ORA_UI)
-                        + " per l'aula " + selezionata.getAula().getCodice() + "?")) {
+                        + " per l'aula " + selezionata.getAula().getNome() + "?")) {
             return;
         }
         try {

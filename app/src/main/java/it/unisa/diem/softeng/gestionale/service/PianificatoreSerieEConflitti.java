@@ -149,7 +149,7 @@ public class PianificatoreSerieEConflitti {
                 Prenotazione p2 = serie.get(j);
                 if (esisteSovrapposizione(p1, p2.getInizio(), p2.getFine())) {
                     throw new DominioException(
-                            "Conflitto interno alla serie ricorrente sull'aula " + p1.getAula().getCodice()
+                            "Conflitto interno alla serie ricorrente sull'aula " + p1.getAula().getNome()
                                     + " e docente " + p1.getDocente().getEmail()
                                     + " tra [" + p1.getInizio().format(FMT) + " - " + p1.getFine().format(FMT) + "]"
                                     + " e [" + p2.getInizio().format(FMT) + " - " + p2.getFine().format(FMT) + "].");
@@ -183,7 +183,7 @@ public class PianificatoreSerieEConflitti {
                 if ((stessaAula || stessoDocente)
                         && esisteSovrapposizione(esistente, nuova.getInizio(), nuova.getFine())) {
                     String risorsa = stessaAula
-                            ? "Aula " + nuova.getAula().getCodice()
+                            ? "Aula " + nuova.getAula().getNome()
                             : "Docente " + nuova.getDocente().getEmail();
                     throw new DominioException(
                             "Conflitto rilevato per " + risorsa

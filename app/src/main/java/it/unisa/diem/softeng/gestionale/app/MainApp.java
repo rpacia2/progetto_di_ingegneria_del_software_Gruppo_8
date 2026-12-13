@@ -201,7 +201,7 @@ public class MainApp extends Application {
         MainController mainController = loader.getController();
 
         Scene scene = new Scene(root, 1100, 760);
-        primaryStage.setTitle("Gestionale Aule e Prenotazioni - DIEM");
+        primaryStage.setTitle("Gestionale Aule e Prenotazioni");
         primaryStage.setScene(scene);
         primaryStage.show();
 

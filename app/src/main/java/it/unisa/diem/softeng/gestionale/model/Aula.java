@@ -255,6 +255,6 @@ public class Aula {
     * @see getCodice()
     */
     public String toString() {
-        return codice + " - " + nome;
+        return nome + " - " + codice;
     }
 }
