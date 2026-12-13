@@ -1,37 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 
-<VBox spacing="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="it.unisa.diem.softeng.gestionale.controller.PrenotazioniController">
-    <padding><Insets top="10.0" right="12.0" bottom="10.0" left="12.0"/></padding>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.gestionale.controller.PrenotazioniController">
+    <padding><Insets bottom="10.0" left="12.0" right="12.0" top="10.0" /></padding>
     <children>
-        <TitledPane text="1. Verifica Disponibilità Aule (UC-07)" collapsible="false">
+        <TitledPane collapsible="false" text="1. Verifica Disponibilità Aule ">
             <content>
-                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <children>
                         <VBox spacing="6.0">
                             <children>
-                                <HBox spacing="6.0" alignment="CENTER_LEFT">
+                                <HBox alignment="CENTER_LEFT" spacing="6.0">
                                     <children>
-                                        <Label text="Data:"/>
-                                        <DatePicker fx:id="dpDataDisp" prefWidth="130.0"/>
-                                        <Label text="Dalle:"/>
-                                        <TextField fx:id="txtOraInizioDisp" promptText="HH:mm" prefWidth="65.0"/>
-                                        <Label text="Alle:"/>
-                                        <TextField fx:id="txtOraFineDisp" promptText="HH:mm" prefWidth="65.0"/>
-                                        <Button fx:id="btnVerificaDisp" text="Verifica" onAction="#onVerificaDisponibilita"/>
+                                        <Label text="Data:" />
+                                        <DatePicker fx:id="dpDataDisp" prefWidth="130.0" />
+                                        <Label text="Dalle:" />
+                                        <TextField fx:id="txtOraInizioDisp" prefWidth="65.0" promptText="HH:mm" />
+                                        <Label text="Alle:" />
+                                        <TextField fx:id="txtOraFineDisp" prefWidth="65.0" promptText="HH:mm" />
+                                        <Button fx:id="btnVerificaDisp" onAction="#onVerificaDisponibilita" text="Verifica" />
                                     </children>
                                 </HBox>
                             </children>
                         </VBox>
                         <TableView fx:id="tblAuleDisponibili" prefHeight="95.0" HBox.hgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colDispCodice" text="Codice" prefWidth="80.0"/>
-                                <TableColumn fx:id="colDispNome" text="Nome" prefWidth="180.0"/>
-                                <TableColumn fx:id="colDispEdificio" text="Edificio" prefWidth="90.0"/>
-                                <TableColumn fx:id="colDispCapienza" text="Capienza" prefWidth="80.0"/>
+                                <TableColumn fx:id="colDispCodice" prefWidth="80.0" text="Codice" />
+                                <TableColumn fx:id="colDispNome" prefWidth="180.0" text="Nome" />
+                                <TableColumn fx:id="colDispEdificio" prefWidth="90.0" text="Edificio" />
+                                <TableColumn fx:id="colDispCapienza" prefWidth="80.0" text="Capienza" />
                             </columns>
                         </TableView>
                     </children>
@@ -39,35 +48,35 @@
             </content>
         </TitledPane>
 
-        <TitledPane text="2. Nuova Prenotazione (UC-08)" collapsible="false">
+        <TitledPane collapsible="false" text="2. Nuova Prenotazione ">
             <content>
                 <VBox spacing="8.0">
                     <children>
-                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label text="Aula:"/>
-                                <ComboBox fx:id="cmbAula" prefWidth="160.0"/>
-                                <Label text="Docente:"/>
-                                <ComboBox fx:id="cmbDocente" prefWidth="200.0"/>
-                                <Label text="Tipo:"/>
-                                <ComboBox fx:id="cmbTipoAttivita" prefWidth="120.0"/>
-                                <Label text="Denominazione:"/>
-                                <TextField fx:id="txtDenominazione" prefWidth="180.0" HBox.hgrow="ALWAYS"/>
+                                <Label text="Aula:" />
+                                <ComboBox fx:id="cmbAula" prefWidth="160.0" />
+                                <Label text="Docente:" />
+                                <ComboBox fx:id="cmbDocente" prefWidth="200.0" />
+                                <Label text="Tipo:" />
+                                <ComboBox fx:id="cmbTipoAttivita" prefWidth="120.0" />
+                                <Label text="Denominazione:" />
+                                <TextField fx:id="txtDenominazione" prefWidth="180.0" HBox.hgrow="ALWAYS" />
                             </children>
                         </HBox>
-                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label text="Inizio:"/>
-                                <DatePicker fx:id="dpDataInizio" prefWidth="130.0"/>
-                                <TextField fx:id="txtOraInizio" promptText="HH:mm" prefWidth="65.0"/>
-                                <Label text="Fine:"/>
-                                <DatePicker fx:id="dpDataFine" prefWidth="130.0"/>
-                                <TextField fx:id="txtOraFine" promptText="HH:mm" prefWidth="65.0"/>
-                                <CheckBox fx:id="chkRicorrente" text="Ricorrente settimanale"/>
-                                <Label text="Termine serie:"/>
-                                <DatePicker fx:id="dpTermineSerie" prefWidth="130.0"/>
-                                <Button fx:id="btnInserisciPrenotazione" text="Inserisci Prenotazione" onAction="#onInserisciPrenotazione"/>
-                                <Button fx:id="btnPulisciForm" text="Pulisci Form" onAction="#onPulisciForm"/>
+                                <Label text="Inizio:" />
+                                <DatePicker fx:id="dpDataInizio" prefWidth="130.0" />
+                                <TextField fx:id="txtOraInizio" prefWidth="65.0" promptText="HH:mm" />
+                                <Label text="Fine:" />
+                                <DatePicker fx:id="dpDataFine" prefWidth="130.0" />
+                                <TextField fx:id="txtOraFine" prefWidth="65.0" promptText="HH:mm" />
+                                <CheckBox fx:id="chkRicorrente" text="Ricorrente settimanale" />
+                                <Label text="Termine serie:" />
+                                <DatePicker fx:id="dpTermineSerie" prefWidth="130.0" />
+                                <Button fx:id="btnInserisciPrenotazione" onAction="#onInserisciPrenotazione" text="Inserisci Prenotazione" />
+                                <Button fx:id="btnPulisciForm" onAction="#onPulisciForm" text="Pulisci Form" />
                             </children>
                         </HBox>
                     </children>
@@ -75,35 +84,35 @@
             </content>
         </TitledPane>
 
-        <TitledPane text="3. Elenco Prenotazioni (UC-09 / UC-10)" collapsible="false" VBox.vgrow="ALWAYS">
+        <TitledPane collapsible="false" text="3. Elenco Prenotazioni " VBox.vgrow="ALWAYS">
             <content>
                 <VBox spacing="8.0">
                     <children>
-                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <Label text="Aula:"/>
-                                <ComboBox fx:id="cmbFiltroAula" prefWidth="150.0"/>
-                                <Label text="Docente:"/>
-                                <ComboBox fx:id="cmbFiltroDocente" prefWidth="200.0"/>
-                                <Button fx:id="btnCercaPrenotazioni" text="Cerca" onAction="#onCerca"/>
-                                <Button fx:id="btnResetPrenotazioni" text="Reset" onAction="#onResetFiltri"/>
+                                <Label text="Aula:" />
+                                <ComboBox fx:id="cmbFiltroAula" prefWidth="150.0" />
+                                <Label text="Docente:" />
+                                <ComboBox fx:id="cmbFiltroDocente" prefWidth="200.0" />
+                                <Button fx:id="btnCercaPrenotazioni" onAction="#onCerca" text="Cerca" />
+                                <Button fx:id="btnResetPrenotazioni" onAction="#onResetFiltri" text="Reset" />
                             </children>
                         </HBox>
                         <TableView fx:id="tblPrenotazioni" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colPrenInizio" text="Inizio" prefWidth="135.0"/>
-                                <TableColumn fx:id="colPrenFine" text="Fine" prefWidth="135.0"/>
-                                <TableColumn fx:id="colPrenAula" text="Aula" prefWidth="70.0"/>
-                                <TableColumn fx:id="colPrenDocente" text="Docente" prefWidth="180.0"/>
-                                <TableColumn fx:id="colPrenTipo" text="Tipo" prefWidth="95.0"/>
-                                <TableColumn fx:id="colPrenDenominazione" text="Denominazione" prefWidth="190.0"/>
-                                <TableColumn fx:id="colPrenSerie" text="Serie" prefWidth="90.0"/>
+                                <TableColumn fx:id="colPrenInizio" prefWidth="135.0" text="Inizio" />
+                                <TableColumn fx:id="colPrenFine" prefWidth="135.0" text="Fine" />
+                                <TableColumn fx:id="colPrenAula" prefWidth="70.0" text="Aula" />
+                                <TableColumn fx:id="colPrenDocente" prefWidth="180.0" text="Docente" />
+                                <TableColumn fx:id="colPrenTipo" prefWidth="95.0" text="Tipo" />
+                                <TableColumn fx:id="colPrenDenominazione" prefWidth="190.0" text="Denominazione" />
+                                <TableColumn fx:id="colPrenSerie" prefWidth="90.0" text="Serie" />
                             </columns>
                         </TableView>
                         <HBox spacing="10.0">
                             <children>
-                                <Button fx:id="btnCancellaSingola" text="Cancella Singola Occorrenza" onAction="#onCancellaSingola"/>
-                                <Button fx:id="btnCancellaSerie" text="Cancella Serie..." onAction="#onCancellaSerie"/>
+                                <Button fx:id="btnCancellaSingola" onAction="#onCancellaSingola" text="Cancella Singola Occorrenza" />
+                                <Button fx:id="btnCancellaSerie" onAction="#onCancellaSerie" text="Cancella Serie..." />
                             </children>
                         </HBox>
                     </children>
