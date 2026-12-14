@@ -16,7 +16,7 @@
 <VBox spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.gestionale.controller.PrenotazioniController">
     <padding><Insets bottom="10.0" left="12.0" right="12.0" top="10.0" /></padding>
     <children>
-        <TitledPane collapsible="false" text="1. Verifica Disponibilità Aule ">
+        <TitledPane collapsible="false" text="Verifica Disponibilità Aule ">
             <content>
                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <children>
@@ -48,7 +48,7 @@
             </content>
         </TitledPane>
 
-        <TitledPane collapsible="false" text="2. Nuova Prenotazione ">
+        <TitledPane collapsible="false" text="Nuova Prenotazione ">
             <content>
                 <VBox spacing="8.0">
                     <children>
@@ -84,7 +84,7 @@
             </content>
         </TitledPane>
 
-        <TitledPane collapsible="false" text="3. Elenco Prenotazioni " VBox.vgrow="ALWAYS">
+        <TitledPane collapsible="false" text="Elenco Prenotazioni " VBox.vgrow="ALWAYS">
             <content>
                 <VBox spacing="8.0">
                     <children>
