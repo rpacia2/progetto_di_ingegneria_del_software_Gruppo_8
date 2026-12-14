@@ -4,7 +4,7 @@ AULA|b|H|E2|1|180
 AULA|c|L|E2|1|80
 AULA|d|B|E2|0|80
 AULA|e|A|E2|0|80
-AULA|f|ciao|E1|2|189
+AULA|f|ciao1789|E1|2|189
 AULA|g|C|E2|0|80
 DOCENTE|ftortorella@unisa.it|Francesco|Tortorella
 DOCENTE|galbano@unisa.it|Giovannina|Albano

@@ -257,7 +257,7 @@ public class AuleController {
             mostraErroreBloccante("Selezione mancante", "Selezionare un'aula dall'elenco prima di eliminare.");
             return;
         }
-        if (!chiediConferma("Conferma eliminazione", "Eliminare definitivamente l'aula '" + selezionata.getCodice() + "'?")) {
+        if (!chiediConferma("Conferma eliminazione", "Eliminare definitivamente l'aula '" + selezionata.getNome() + "'?")) {
             return;
         }
         try {

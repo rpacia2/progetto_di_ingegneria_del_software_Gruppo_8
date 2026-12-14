@@ -167,7 +167,10 @@ public class AuleService {
             throw new DominioException("Nessuna aula trovata con codice '" + codiceNorm + "'.");
         }
         if (archivio.haPrenotazioniPerAula(codiceNorm)) {
-            throw new DominioException("Impossibile eliminare l'aula '" + codiceNorm + "' perché è associata a prenotazioni in archivio.");
+            String nomeAula = archivio.trovaAula(codiceNorm)
+                    .map(Aula::getNome)
+                    .orElse(codiceNorm);
+            throw new DominioException("Impossibile eliminare l'aula '" + nomeAula + "' perché è associata a prenotazioni in archivio.");
         }
 
         ArchivioDipartimento backup = archivio.creaCopiaDiSicurezza();
