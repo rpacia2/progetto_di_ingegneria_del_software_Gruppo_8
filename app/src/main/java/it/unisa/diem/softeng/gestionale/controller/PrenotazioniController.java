@@ -487,11 +487,11 @@ public class PrenotazioniController {
         dialog.getDialogPane().getButtonTypes().addAll(btnConfermaType, btnAnnullaType);
 
         ToggleGroup group = new ToggleGroup();
-        RadioButton rbDaIstante = new RadioButton("Tutte le occorrenze dall'istante di conferma in poi (FI14.1)");
+        RadioButton rbDaIstante = new RadioButton("Tutte le occorrenze dall'istante di conferma in poi");
         rbDaIstante.setToggleGroup(group);
         rbDaIstante.setSelected(true);
 
-        RadioButton rbDaData = new RadioButton("Tutte le occorrenze da una data specifica inclusa (FI14.2)");
+        RadioButton rbDaData = new RadioButton("Tutte le occorrenze da una data specifica inclusa");
         rbDaData.setToggleGroup(group);
 
         DatePicker dpDataSpecifica = new DatePicker();
